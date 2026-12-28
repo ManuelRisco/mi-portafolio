@@ -225,17 +225,6 @@ let nextDiagramUid = 1;
             Pasa el cursor o enfoca un nodo para resaltar sus conexiones.
           </span>
         </div>
-
-        @if (spec().pendingNotes?.length) {
-          <div class="mt-3 flex items-start gap-2 rounded-lg border border-line bg-surface-card px-3 py-2 text-xs text-ink-secondary">
-            <app-icon name="info" sizeClass="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-violet" />
-            <div>
-              @for (note of spec().pendingNotes; track note) {
-                <p>{{ note }}</p>
-              }
-            </div>
-          </div>
-        }
       </div>
     </div>
   `,

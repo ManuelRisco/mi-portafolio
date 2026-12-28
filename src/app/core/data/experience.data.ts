@@ -13,10 +13,8 @@ export const EXPERIENCE_ITEMS: readonly ExperienceItem[] = [
       'Integración de aplicaciones con el ERP corporativo.',
       'Desarrollo de sistemas de monitoreo y alertas automáticas de stock.',
       'Diseño de consultas y Stored Procedures en Microsoft SQL Server.',
-      'Elaboración de reportes Excel.',
-      'Soporte técnico, capacitación a usuarios clave y resolución de incidencias.',
+      'Elaboración de reportes Excel y soporte técnico a usuarios clave.',
     ],
-    technologies: ['Angular', 'PHP', 'Microsoft SQL Server', 'Integración ERP', 'Excel Reports'],
   },
   {
     id: 'kamary-medical',
@@ -29,7 +27,6 @@ export const EXPERIENCE_ITEMS: readonly ExperienceItem[] = [
       'Automatización de plantillas.',
       'Elaboración de reportes técnicos estructurados.',
     ],
-    technologies: ['Bases de Datos', 'Automatización de Plantillas', 'Reportes Técnicos'],
   },
   {
     id: 'ong-zumate',
@@ -42,6 +39,5 @@ export const EXPERIENCE_ITEMS: readonly ExperienceItem[] = [
       'Modelado e implementación de bases de datos relacionales en MySQL.',
       'Control de versiones mediante Git.',
     ],
-    technologies: ['Angular', 'PHP', 'MySQL', 'Git'],
   },
 ];

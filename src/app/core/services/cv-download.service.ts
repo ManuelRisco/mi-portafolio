@@ -1,11 +1,10 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
 import { PERSONAL_PROFILE } from '../data/portfolio.data';
-import { ToastService } from './toast.service';
+import { AlertModalService } from './alert-modal.service';
 
 /**
- * Gestiona la descarga del currículum vitae verificando si el PDF real ya fue
- * agregado en `public/documents/cv-manuel-risco.pdf`.
+ * Gestiona la descarga del currículum vitae en PDF y notifica mediante modal de alerta.
  */
 @Injectable({
   providedIn: 'root',
@@ -13,7 +12,7 @@ import { ToastService } from './toast.service';
 export class CvDownloadService {
   private readonly document = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);
-  private readonly toast = inject(ToastService);
+  private readonly alertModal = inject(AlertModalService);
 
   readonly isChecking = signal(false);
 
@@ -29,12 +28,11 @@ export class CvDownloadService {
       const isPdf = response.ok && contentType.toLowerCase().includes('pdf');
 
       if (!isPdf) {
-        this.toast.show(
-          'CV pendiente de carga',
-          'Agrega el archivo cv-manuel-risco.pdf en public/documents/ para habilitar la descarga directa.',
-          'info',
-          5000,
-        );
+        this.alertModal.open({
+          title: 'Currículum Vitae no disponible',
+          description: `No se encontró el archivo ${PERSONAL_PROFILE.cvFileName} en public/documents/.`,
+          variant: 'warning',
+        });
         return;
       }
 
@@ -46,13 +44,20 @@ export class CvDownloadService {
       link.click();
       link.remove();
 
-      this.toast.show('Descargando CV', PERSONAL_PROFILE.cvFileName, 'success');
+      this.alertModal.open({
+        title: 'Descarga de CV iniciada',
+        description: `Se está descargando el archivo ${PERSONAL_PROFILE.cvFileName}. También puedes abrirlo directamente en una nueva pestaña.`,
+        variant: 'success',
+        confirmLabel: 'Cerrar',
+        actionLabel: 'Abrir PDF',
+        actionHref: PERSONAL_PROFILE.cvPath,
+      });
     } catch {
-      this.toast.show(
-        'No se pudo verificar el archivo CV',
-        'Asegúrate de colocar cv-manuel-risco.pdf en public/documents/.',
-        'warning',
-      );
+      this.alertModal.open({
+        title: 'Error al acceder al CV',
+        description: `No se pudo comprobar el archivo ${PERSONAL_PROFILE.cvFileName}. Intenta nuevamente en unos segundos.`,
+        variant: 'warning',
+      });
     } finally {
       this.isChecking.set(false);
     }

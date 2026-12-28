@@ -1,10 +1,10 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, inject } from '@angular/core';
-import { ToastService } from './toast.service';
+import { AlertModalService } from './alert-modal.service';
 
 /**
- * Centraliza la apertura de enlaces externos y copia al portapapeles,
- * evitando enlaces rotos cuando existen placeholders pendientes de configurar.
+ * Centraliza la apertura de enlaces externos y copia al portapapeles
+ * mostrando retroalimentación clara mediante modal de alerta.
  */
 @Injectable({
   providedIn: 'root',
@@ -12,7 +12,7 @@ import { ToastService } from './toast.service';
 export class ExternalLinkService {
   private readonly document = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);
-  private readonly toast = inject(ToastService);
+  private readonly alertModal = inject(AlertModalService);
 
   handleChannelClick(
     event: Event,
@@ -20,16 +20,16 @@ export class ExternalLinkService {
   ): void {
     if (options.isPlaceholder || options.url === '#') {
       event.preventDefault();
-      this.toast.show(
-        `${options.label} pendiente de configuración`,
-        'Actualiza tus datos reales en src/app/core/data/portfolio.data.ts o projects.data.ts.',
-        'info',
-        4500,
-      );
+      this.alertModal.open({
+        title: `${options.label} pendiente de configuración`,
+        description:
+          'Actualiza el enlace real en src/app/core/data/portfolio.data.ts o projects.data.ts.',
+        variant: 'info',
+      });
     }
   }
 
-  async copyText(value: string, label: string, isPlaceholder = false): Promise<boolean> {
+  async copyText(value: string, label: string): Promise<boolean> {
     if (!isPlatformBrowser(this.platformId)) {
       return false;
     }
@@ -49,20 +49,18 @@ export class ExternalLinkService {
         textarea.remove();
       }
 
-      this.toast.show(
-        `${label} copiado`,
-        isPlaceholder
-          ? `${value} (placeholder configurable en portfolio.data.ts)`
-          : value,
-        'success',
-      );
+      this.alertModal.open({
+        title: `${label} copiado`,
+        description: `Se copió "${value}" al portapapeles.`,
+        variant: 'success',
+      });
       return true;
     } catch {
-      this.toast.show(
-        `No se pudo copiar ${label.toLowerCase()}`,
-        'Puedes seleccionarlo y copiarlo manualmente.',
-        'warning',
-      );
+      this.alertModal.open({
+        title: `No se pudo copiar ${label.toLowerCase()}`,
+        description: 'Puedes seleccionarlo y copiarlo manualmente.',
+        variant: 'warning',
+      });
       return false;
     }
   }

@@ -7,6 +7,8 @@ import {
   afterNextRender,
   inject,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute } from '@angular/router';
 import { NAV_ITEMS, PERSONAL_PROFILE } from '../../core/data/portfolio.data';
 import { NavigationStateService } from '../../core/services/navigation-state.service';
 import { SeoService } from '../../core/services/seo.service';
@@ -31,18 +33,33 @@ import { SkillsComponent } from '../../sections/skills/skills.component';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <app-hero />
-    <app-about />
-    <app-skills />
-    <app-projects />
-    <app-experience />
-    <app-education />
-    <app-contact />
+    <div [class.section-highlighted]="navState.highlightedSection() === 'inicio'">
+      <app-hero />
+    </div>
+    <div [class.section-highlighted]="navState.highlightedSection() === 'sobre-mi'">
+      <app-about />
+    </div>
+    <div [class.section-highlighted]="navState.highlightedSection() === 'tecnologias'">
+      <app-skills />
+    </div>
+    <div [class.section-highlighted]="navState.highlightedSection() === 'proyectos'">
+      <app-projects />
+    </div>
+    <div [class.section-highlighted]="navState.highlightedSection() === 'experiencia'">
+      <app-experience />
+    </div>
+    <div [class.section-highlighted]="navState.highlightedSection() === 'educacion'">
+      <app-education />
+    </div>
+    <div [class.section-highlighted]="navState.highlightedSection() === 'contacto'">
+      <app-contact />
+    </div>
   `,
 })
 export class HomePage {
   private readonly seo = inject(SeoService);
-  private readonly navState = inject(NavigationStateService);
+  readonly navState = inject(NavigationStateService);
+  private readonly route = inject(ActivatedRoute);
   private readonly document = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
@@ -52,13 +69,22 @@ export class HomePage {
     this.navState.setActiveSection('inicio');
 
     this.seo.updateMetadata({
-      title: `${PERSONAL_PROFILE.fullName} — ${PERSONAL_PROFILE.roleTitle}`,
+      title: `${PERSONAL_PROFILE.shortName} — ${PERSONAL_PROFILE.roleTitle}`,
       description:
-        'Portafolio profesional de Manuel Fabrizzio Risco Gil, Desarrollador de Software especializado en aplicaciones web, integración ERP, automatización de procesos y bases de datos.',
+        'Portafolio profesional de Manuel Fabrizzio Risco Gil, Ingeniero de Sistemas especializado en aplicaciones web, integración ERP y automatización de procesos.',
       type: 'website',
     });
 
     if (isPlatformBrowser(this.platformId)) {
+      this.route.fragment
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe((fragment) => {
+          if (fragment) {
+            this.navState.setActiveSection(fragment);
+            this.navState.triggerHighlight(fragment);
+          }
+        });
+
       afterNextRender(() => {
         this.setupSectionObserver();
       });

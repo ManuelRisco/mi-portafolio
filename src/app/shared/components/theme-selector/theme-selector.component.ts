@@ -15,13 +15,12 @@ interface ThemeOption {
   value: ThemePreference;
   label: string;
   icon: 'monitor' | 'sun' | 'moon';
-  hint: string;
 }
 
 const THEME_OPTIONS: readonly ThemeOption[] = [
-  { value: 'system', label: 'Sistema', icon: 'monitor', hint: 'Sincronizado con el SO' },
-  { value: 'light', label: 'Claro', icon: 'sun', hint: 'Apariencia luminosa' },
-  { value: 'dark', label: 'Oscuro', icon: 'moon', hint: 'Apariencia nocturna' },
+  { value: 'light', label: 'Claro', icon: 'sun' },
+  { value: 'dark', label: 'Oscuro', icon: 'moon' },
+  { value: 'system', label: 'Sistema', icon: 'monitor' },
 ];
 
 @Component({
@@ -36,11 +35,10 @@ const THEME_OPTIONS: readonly ThemeOption[] = [
         (click)="toggleMenu()"
         [attr.aria-expanded]="isOpen()"
         aria-haspopup="menu"
-        aria-label="Seleccionar apariencia"
-        class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-surface-secondary px-2.5 text-xs font-medium text-ink-secondary transition-colors hover:border-line-strong hover:text-ink-primary cursor-pointer"
-        [title]="'Tema: ' + activeOption().label"
+        aria-label="Cambiar apariencia"
+        class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-surface-secondary px-2.5 text-sm font-medium text-ink-primary transition-colors hover:border-line-strong cursor-pointer"
       >
-        <app-icon [name]="activeIcon()" sizeClass="h-4 w-4 text-ink-primary" />
+        <app-icon [name]="activeIcon()" sizeClass="h-4 w-4" />
         <span class="hidden sm:inline">{{ activeOption().label }}</span>
         <app-icon name="chevron-down" sizeClass="h-3.5 w-3.5 opacity-70" />
       </button>
@@ -49,7 +47,7 @@ const THEME_OPTIONS: readonly ThemeOption[] = [
         <div
           role="menu"
           aria-label="Opciones de apariencia"
-          class="absolute right-0 mt-2 w-52 origin-top-right rounded-xl border border-line bg-surface-card p-1.5 shadow-lg z-50"
+          class="absolute right-0 mt-2 w-40 origin-top-right rounded-xl border border-line bg-surface-card p-1.5 shadow-lg z-50"
         >
           @for (option of options; track option.value) {
             <button
@@ -57,10 +55,10 @@ const THEME_OPTIONS: readonly ThemeOption[] = [
               role="menuitemradio"
               [attr.aria-checked]="themeService.preference() === option.value"
               (click)="selectTheme(option.value)"
-              class="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-sm transition-colors cursor-pointer"
+              class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors cursor-pointer"
               [class]="
                 themeService.preference() === option.value
-                  ? 'bg-surface-elevated text-ink-primary font-medium'
+                  ? 'bg-surface-elevated text-ink-primary font-semibold'
                   : 'text-ink-secondary hover:bg-surface-elevated/70 hover:text-ink-primary'
               "
             >
@@ -73,10 +71,7 @@ const THEME_OPTIONS: readonly ThemeOption[] = [
                       : 'h-4 w-4'
                   "
                 />
-                <span>
-                  <span class="block leading-tight">{{ option.label }}</span>
-                  <span class="block text-[11px] font-normal text-ink-secondary">{{ option.hint }}</span>
-                </span>
+                <span>{{ option.label }}</span>
               </span>
               @if (themeService.preference() === option.value) {
                 <app-icon name="check" sizeClass="h-3.5 w-3.5 text-brand-violet shrink-0" />
@@ -99,7 +94,7 @@ export class ThemeSelectorComponent {
   readonly activeOption = computed(
     () =>
       this.options.find((item) => item.value === this.themeService.preference()) ??
-      this.options[0],
+      this.options[2],
   );
 
   readonly activeIcon = computed(() => {

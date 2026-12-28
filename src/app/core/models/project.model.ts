@@ -29,9 +29,7 @@ export interface ArchitectureNode {
   label: string;
   sublabel?: string;
   kind: ArchitectureNodeKind;
-  /** Coordenada X del centro del nodo dentro del viewBox SVG. */
   x: number;
-  /** Coordenada Y del centro del nodo dentro del viewBox SVG. */
   y: number;
   width?: number;
   height?: number;
@@ -54,7 +52,6 @@ export interface ArchitectureDiagramSpec {
   viewBoxHeight: number;
   nodes: ArchitectureNode[];
   edges: ArchitectureEdge[];
-  pendingNotes?: string[];
 }
 
 export interface FlowStep {
@@ -72,15 +69,6 @@ export interface FlowDiagramSpec {
   steps: FlowStep[];
 }
 
-export interface ProjectDetailSection {
-  id: string;
-  title: string;
-  badge?: string;
-  paragraphs: string[];
-  bullets?: string[];
-  pendingNote?: string;
-}
-
 export interface ProjectGalleryItem {
   id: string;
   title: string;
@@ -91,11 +79,15 @@ export interface ProjectGalleryItem {
   isPlaceholder: boolean;
 }
 
-export interface TechnicalDecision {
+export interface ProjectVideoItem {
+  id: string;
   title: string;
-  context: string;
-  decision: string;
-  tradeoff?: string;
+  description: string;
+  src: string;
+  poster?: string;
+  alt: string;
+  durationLabel?: string;
+  isPlaceholder: boolean;
 }
 
 export interface ProjectExternalLink {
@@ -112,25 +104,20 @@ export interface Project {
   shortTitle: string;
   title: string;
   category: string;
+  architectureType: string;
   summary: string;
   overview: string;
   problem: string;
-  objectives: string[];
   solution: string;
-  academicCaseStudyNote?: string;
   coverImage: string;
   coverIsPlaceholder: boolean;
   coverAlt: string;
   primaryTechnologies: TechBadgeSpec[];
   allTechnologies: TechBadgeSpec[];
   features: ProjectFeature[];
-  architectureSummary: string[];
   architectureDiagram: ArchitectureDiagramSpec;
-  modules: ProjectModule[];
-  flowDiagrams: FlowDiagramSpec[];
-  deepDiveSections: ProjectDetailSection[];
+  flowDiagram: FlowDiagramSpec;
+  videos: ProjectVideoItem[];
   gallery: ProjectGalleryItem[];
-  technicalDecisions: TechnicalDecision[];
-  challenges: string[];
   externalLinks: ProjectExternalLink[];
 }

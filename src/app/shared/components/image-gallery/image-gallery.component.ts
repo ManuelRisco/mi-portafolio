@@ -19,14 +19,13 @@ import { IconComponent } from '../icon/icon.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div>
-      <!-- Cuadrícula de miniaturas -->
       <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
         @for (item of items(); track item.id; let idx = $index) {
           <button
             type="button"
             (click)="openLightbox(idx)"
             class="surface-card-interactive group flex flex-col overflow-hidden rounded-2xl text-left cursor-pointer"
-            [attr.aria-label]="'Ampliar vista: ' + item.title"
+            [attr.aria-label]="'Ampliar imagen: ' + item.alt"
           >
             <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-line bg-surface-secondary">
               @if (!item.isPlaceholder) {
@@ -38,51 +37,54 @@ import { IconComponent } from '../icon/icon.component';
                   class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                 />
               } @else {
-                <!-- Placeholder técnico elegante sin capturas ficticias -->
-                <div class="flex h-full w-full flex-col justify-between bg-tech-grid p-4 sm:p-5">
+                <div
+                  role="img"
+                  [attr.aria-label]="item.alt"
+                  class="flex h-full w-full flex-col justify-between bg-tech-grid p-4 sm:p-5"
+                >
                   <div class="flex items-center justify-between gap-2">
                     <span
-                      class="rounded-md border border-line bg-surface-card px-2 py-0.5 font-mono text-[11px] text-brand-violet"
+                      class="rounded-md border border-line bg-surface-card px-2.5 py-0.5 font-mono text-xs text-brand-violet"
                     >
                       {{ item.moduleLabel }}
                     </span>
                     <span
-                      class="inline-flex items-center gap-1 rounded-md border border-line bg-surface-card px-2 py-0.5 text-[11px] text-ink-secondary"
+                      class="inline-flex items-center gap-1 rounded-md border border-line bg-surface-card px-2.5 py-0.5 text-xs text-ink-secondary"
                     >
-                      <app-icon name="zoom-in" sizeClass="h-3 w-3" />
+                      <app-icon name="zoom-in" sizeClass="h-3.5 w-3.5" />
                       Ampliar
                     </span>
                   </div>
 
                   <div class="my-auto flex flex-col items-center justify-center gap-2 text-center">
                     <div
-                      class="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface-card text-ink-secondary"
+                      class="flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-surface-card text-ink-secondary"
                     >
-                      <app-icon name="image" sizeClass="h-5 w-5" />
+                      <app-icon name="image" sizeClass="h-6 w-6" />
                     </div>
-                    <p class="text-xs font-medium text-ink-primary">
+                    <p class="text-sm font-medium text-ink-primary">
                       Espacio reservado para captura real
                     </p>
                     <code
-                      class="max-w-full truncate rounded border border-line bg-surface-card px-2 py-0.5 font-mono text-[10px] text-ink-secondary"
+                      class="max-w-full truncate rounded border border-line bg-surface-card px-2.5 py-1 font-mono text-xs text-ink-secondary"
                     >
                       public{{ item.src }}
                     </code>
                   </div>
 
-                  <div class="text-[11px] text-ink-secondary">
+                  <div class="text-xs text-ink-secondary">
                     Clic para abrir vista ampliada
                   </div>
                 </div>
               }
             </div>
 
-            <div class="flex flex-1 flex-col justify-between p-4">
+            <div class="flex flex-1 flex-col justify-between p-5">
               <div>
-                <h5 class="text-sm font-semibold text-ink-primary group-hover:text-brand-violet transition-colors">
+                <h4 class="text-base font-semibold text-ink-primary transition-colors group-hover:text-brand-violet">
                   {{ item.title }}
-                </h5>
-                <p class="mt-1 text-xs leading-relaxed text-ink-secondary">
+                </h4>
+                <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">
                   {{ item.caption }}
                 </p>
               </div>
@@ -106,13 +108,12 @@ import { IconComponent } from '../icon/icon.component';
             (click)="$event.stopPropagation()"
             class="surface-card relative flex w-full max-w-4xl flex-col overflow-hidden rounded-2xl shadow-2xl"
           >
-            <!-- Cabecera del lightbox -->
             <div class="flex items-center justify-between gap-3 border-b border-line bg-surface-secondary px-4 py-3 sm:px-6">
               <div class="min-w-0">
-                <p class="font-mono text-[11px] text-brand-violet">
+                <p class="font-mono text-xs text-brand-violet">
                   {{ current.moduleLabel }} · {{ activeIndex()! + 1 }} / {{ items().length }}
                 </p>
-                <h4 class="truncate text-sm font-semibold text-ink-primary sm:text-base">
+                <h4 class="truncate text-base font-semibold text-ink-primary">
                   {{ current.title }}
                 </h4>
               </div>
@@ -127,7 +128,6 @@ import { IconComponent } from '../icon/icon.component';
               </button>
             </div>
 
-            <!-- Contenido ampliado -->
             <div class="relative flex aspect-[16/10] w-full items-center justify-center bg-surface-primary">
               @if (!current.isPlaceholder) {
                 <img
@@ -136,16 +136,20 @@ import { IconComponent } from '../icon/icon.component';
                   class="max-h-full max-w-full object-contain"
                 />
               } @else {
-                <div class="flex h-full w-full flex-col items-center justify-center gap-3 bg-tech-grid p-6 text-center">
+                <div
+                  role="img"
+                  [attr.aria-label]="current.alt"
+                  class="flex h-full w-full flex-col items-center justify-center gap-3 bg-tech-grid p-6 text-center"
+                >
                   <div
                     class="flex h-14 w-14 items-center justify-center rounded-2xl border border-line bg-surface-card text-brand-violet"
                   >
                     <app-icon name="image" sizeClass="h-7 w-7" />
                   </div>
-                  <p class="max-w-md text-sm font-semibold text-ink-primary">
+                  <p class="max-w-md text-base font-semibold text-ink-primary">
                     Captura real pendiente de incorporación
                   </p>
-                  <p class="max-w-lg text-xs leading-relaxed text-ink-secondary">
+                  <p class="max-w-lg text-sm leading-relaxed text-ink-secondary">
                     {{ current.caption }}
                   </p>
                   <code
@@ -176,10 +180,9 @@ import { IconComponent } from '../icon/icon.component';
               }
             </div>
 
-            <!-- Pie del lightbox -->
-            <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-surface-secondary px-4 py-3 text-xs text-ink-secondary sm:px-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-surface-secondary px-4 py-3 text-sm text-ink-secondary sm:px-6">
               <span>{{ current.caption }}</span>
-              <span class="hidden font-mono text-[11px] sm:inline">
+              <span class="hidden font-mono text-xs sm:inline">
                 Usa ← → para navegar · Esc para cerrar
               </span>
             </div>

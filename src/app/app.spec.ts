@@ -1,12 +1,14 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { App } from './app';
+import { PERSONAL_PROFILE } from './core/data/portfolio.data';
 import {
   PROJECTS,
   PROJECT_SLUGS,
   getAdjacentProjects,
   getProjectBySlug,
 } from './core/data/projects.data';
+import { AlertModalService } from './core/services/alert-modal.service';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -21,39 +23,55 @@ describe('App', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render navbar, main outlet container, and footer', async () => {
+  it('should render navbar, main outlet container, alert modal host, and footer', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('app-navbar')).toBeTruthy();
     expect(compiled.querySelector('main#contenido-principal')).toBeTruthy();
+    expect(compiled.querySelector('app-alert-modal')).toBeTruthy();
     expect(compiled.querySelector('app-footer')).toBeTruthy();
   });
 });
 
-describe('Projects data integrity', () => {
-  it('should expose the four expected projects in exact presentation order', () => {
-    expect(PROJECTS).toHaveLength(4);
+describe('Portfolio data and AlertModalService', () => {
+  it('should expose the three expected projects and exact CV path', () => {
+    expect(PROJECTS).toHaveLength(3);
     expect(PROJECT_SLUGS).toEqual([
       'eco-pizza',
       'notificaciones-stock',
-      'reconocimiento-emociones',
       'sistema-documental',
     ]);
+    expect(PERSONAL_PROFILE.cvPath).toBe('/documents/CV_Manuel_Risco.pdf');
+    expect(PERSONAL_PROFILE.shortName).toBe('Fabrizzio Risco');
+    expect(PERSONAL_PROFILE.roleTitle).toBe('Ingeniero de Sistemas');
   });
 
-  it('should resolve each project by slug and compute adjacent navigation links', () => {
-    const first = getProjectBySlug('eco-pizza');
-    expect(first?.shortTitle).toBe('Eco Pizza');
-
+  it('should resolve adjacent projects correctly', () => {
     const firstAdjacent = getAdjacentProjects('eco-pizza');
     expect(firstAdjacent.previous).toBeNull();
     expect(firstAdjacent.next?.slug).toBe('notificaciones-stock');
 
     const lastAdjacent = getAdjacentProjects('sistema-documental');
-    expect(lastAdjacent.previous?.slug).toBe('reconocimiento-emociones');
+    expect(lastAdjacent.previous?.slug).toBe('notificaciones-stock');
     expect(lastAdjacent.next).toBeNull();
 
     expect(getProjectBySlug('inexistente')).toBeUndefined();
+  });
+
+  it('should open and close AlertModalService state cleanly', () => {
+    const modal = TestBed.inject(AlertModalService);
+    expect(modal.state()).toBeNull();
+
+    modal.open({
+      title: 'Descarga iniciada',
+      description: 'CV_Manuel_Risco.pdf',
+      variant: 'success',
+    });
+    expect(modal.state()?.title).toBe('Descarga iniciada');
+    expect(modal.state()?.confirmLabel).toBe('Entendido');
+
+    modal.close();
+    expect(modal.state()).toBeNull();
   });
 });

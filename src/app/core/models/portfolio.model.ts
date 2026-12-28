@@ -8,19 +8,14 @@ export interface AboutHighlight {
   label: string;
   value: string;
   detail: string;
-  icon: 'graduation-cap' | 'briefcase' | 'folder-code' | 'layers';
+  icon: 'graduation-cap' | 'briefcase' | 'folder-code';
 }
 
 export interface PersonalProfile {
   fullName: string;
   shortName: string;
-  initials: string;
   roleTitle: string;
-  profession: string;
-  university: string;
-  academicStatus: string;
   location: string;
-  complementaryEducation: string;
   heroGreeting: string;
   heroDescription: string;
   aboutParagraphs: string[];
@@ -37,7 +32,6 @@ export interface SkillItem {
 export interface SkillCategory {
   id: string;
   title: string;
-  subtitle: string;
   items: SkillItem[];
 }
 
@@ -49,7 +43,6 @@ export interface ExperienceItem {
   location: string;
   isCurrent?: boolean;
   responsibilities: string[];
-  technologies: string[];
 }
 
 export interface EducationItem {
@@ -58,8 +51,6 @@ export interface EducationItem {
   program: string;
   period: string;
   status: string;
-  recognition?: string;
-  details: string[];
 }
 
 export interface ContactChannel {
@@ -69,13 +60,13 @@ export interface ContactChannel {
   href: string;
   icon: 'mail' | 'github' | 'linkedin' | 'message-circle';
   isPlaceholder: boolean;
-  actionLabel: string;
-  helperText: string;
 }
 
-export interface ToastMessage {
-  id: number;
+export interface AlertModalState {
   title: string;
   description?: string;
   variant: 'info' | 'success' | 'warning';
+  confirmLabel?: string;
+  actionLabel?: string;
+  actionHref?: string;
 }

@@ -34,6 +34,16 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
           <path d="m12 2.5 8.5 3-1.3 11.2L12 21.5l-7.2-4.8L3.5 5.5 12 2.5Z" fill="#EC4899" fill-opacity="0.16" stroke="#E11D48" stroke-width="1.7" stroke-linejoin="round" />
           <path d="m12 6.5-4 9.2h1.7l.8-2h3l.8 2H16L12 6.5Z" fill="#E11D48" />
         }
+        @case ('react') {
+          <circle cx="12" cy="12" r="2" fill="#06B6D4" />
+          <ellipse cx="12" cy="12" rx="9" ry="3.6" stroke="#06B6D4" stroke-width="1.5" />
+          <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)" stroke="#06B6D4" stroke-width="1.5" />
+          <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)" stroke="#06B6D4" stroke-width="1.5" />
+        }
+        @case ('laravel') {
+          <path d="m4 7 4-2.5L12 7v5l4-2.5L20 12v5l-4 2.5-4-2.5-4 2.5L4 17V7Z" fill="#EF4444" fill-opacity="0.15" stroke="#EF4444" stroke-width="1.5" stroke-linejoin="round" />
+          <path d="m8 4.5 4 2.5M12 12l4 2.5M16 9.5V19.5" stroke="#EF4444" stroke-width="1.4" stroke-linejoin="round" />
+        }
         @case ('angular-material') {
           <path d="m12 2.5 8.5 3-1.3 11.2L12 21.5l-7.2-4.8L3.5 5.5 12 2.5Z" fill="#8B5CF6" fill-opacity="0.18" stroke="#8B5CF6" stroke-width="1.7" stroke-linejoin="round" />
           <path d="M8.5 15.5V9l3.5 3.8L15.5 9v6.5" stroke="#8B5CF6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
@@ -109,6 +119,15 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
           <circle cx="12" cy="15" r="1.4" fill="#F05032" />
           <circle cx="15" cy="12" r="1.4" fill="#F05032" />
           <path d="M12 10.4v3.2M12.9 9.9l1.4 1.4" stroke="#F05032" stroke-width="1.4" />
+        }
+        @case ('github-actions') {
+          <circle cx="12" cy="12" r="8.5" fill="#3B82F6" fill-opacity="0.15" stroke="#3B82F6" stroke-width="1.6" />
+          <polygon points="10.2 8.5 16 12 10.2 15.5 10.2 8.5" fill="#3B82F6" />
+        }
+        @case ('jacoco') {
+          <circle cx="12" cy="12" r="8.5" fill="#10B981" fill-opacity="0.15" stroke="#10B981" stroke-width="1.6" />
+          <path d="M8.5 15.5c1.2-3.5 3.5-5.5 7-6.5" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" />
+          <circle cx="15.5" cy="9" r="1.3" fill="#10B981" />
         }
         @case ('postman') {
           <circle cx="12" cy="12" r="8.5" fill="#FF6C37" fill-opacity="0.18" stroke="#FF6C37" stroke-width="1.7" />

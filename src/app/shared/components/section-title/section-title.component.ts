@@ -6,17 +6,17 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   template: `
     <div [class]="align() === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-3xl'">
       <p
-        class="font-mono text-xs font-medium tracking-widest uppercase text-brand-violet"
+        class="font-mono text-xs font-semibold tracking-widest uppercase text-brand-violet sm:text-sm"
       >
         {{ eyebrow() }}
       </p>
       <h2
-        class="mt-2.5 text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl"
+        class="mt-2.5 text-3xl font-bold tracking-tight text-ink-primary sm:text-4xl"
       >
         {{ title() }}
       </h2>
       @if (subtitle()) {
-        <p class="mt-3 text-base leading-relaxed text-ink-secondary">
+        <p class="mt-3 text-base leading-relaxed text-ink-secondary sm:text-lg">
           {{ subtitle() }}
         </p>
       }

@@ -1,6 +1,6 @@
-# Portafolio Profesional — Manuel Fabrizzio Risco Gil
+# Portafolio Profesional — Fabrizzio Risco
 
-Aplicación web desarrollada con **Angular 22**, **TypeScript**, **Tailwind CSS v4** y **Angular SSR / Prerendering**, diseñada para presentar el perfil profesional de **Manuel Fabrizzio Risco Gil — Desarrollador de Software** junto con páginas individuales de documentación técnica para cada proyecto.
+Aplicación web desarrollada con **Angular 22**, **TypeScript**, **Tailwind CSS v4** y **Angular SSR / Prerendering**, orientada a presentar el perfil profesional de **Manuel Fabrizzio Risco Gil — Ingeniero de Sistemas** junto con páginas dedicadas para cada sistema desarrollado.
 
 ## Requisitos del entorno
 
@@ -13,35 +13,34 @@ Aplicación web desarrollada con **Angular 22**, **TypeScript**, **Tailwind CSS 
 # Instalar dependencias
 npm install
 
-# Servidor de desarrollo (CSR con recarga en vivo)
+# Servidor de desarrollo
 npm start
 
 # Ejecutar pruebas unitarias (Vitest)
 npx ng test --watch=false
 
-# Compilación de producción (incluye SSR y prerenderizado estático de rutas)
+# Compilación de producción (SSR y prerenderizado estático de rutas)
 npm run build
 
-# Ejecutar el servidor SSR compilado en producción (por defecto en http://localhost:4000)
+# Ejecutar el servidor SSR compilado en producción (http://localhost:4000)
 npm run serve:ssr:mi-portafolio
 ```
 
 ## Rutas implementadas y prerenderizadas
 
-- `/` — Página principal (Hero, Sobre mí, Stack tecnológico, Proyectos destacados, Experiencia profesional, Educación y Contacto)
+- `/` — Página principal (Inicio, Sobre mí, Stack tecnológico, Sistemas Desarrollados, Experiencia profesional, Educación y Contacto)
 - `/proyectos/eco-pizza` — Eco Pizza — Plataforma Web E-commerce y Gestión Comercial
 - `/proyectos/notificaciones-stock` — Sistema de Notificaciones de Stock — Tecnofilm
-- `/proyectos/reconocimiento-emociones` — Reconocimiento de Emociones Faciales con CNN
 - `/proyectos/sistema-documental` — Sistema de Gestión Documental
 
-## Cómo completar datos reales y capturas
+## Cómo agregar capturas y videos reales
 
-1. **Datos de contacto y enlaces:**
-   Edita `CONTACT_CONFIG` en `src/app/core/data/portfolio.data.ts`, reemplazando los valores de correo, GitHub, LinkedIn y WhatsApp y cambiando `isPlaceholder` a `false`.
-2. **Currículum Vitae (PDF):**
-   Coloca tu archivo en `public/documents/cv-manuel-risco.pdf`. El botón **Descargar CV** detecta automáticamente cuando el PDF está disponible.
+1. **Currículum Vitae (PDF):**
+   El archivo actual está en `public/documents/CV_Manuel_Risco.pdf`.
+2. **Videos demostrativos de proyectos:**
+   Guarda tus videos `.mp4` en `public/videos/projects/<slug>/demo-principal.mp4` y cambia `isPlaceholder: false` en `videos` dentro de `src/app/core/data/projects.data.ts`.
 3. **Capturas reales de proyectos:**
-   Agrega tus imágenes (`.webp` o `.avif`) dentro de `public/images/projects/<slug>/` y actualiza `coverIsPlaceholder: false` y `isPlaceholder: false` en el proyecto correspondiente dentro de `src/app/core/data/projects.data.ts`.
+   Agrega tus imágenes (`.webp` o `.avif`) dentro de `public/images/projects/<slug>/` y actualiza `coverIsPlaceholder: false` / `isPlaceholder: false` en `src/app/core/data/projects.data.ts`.
 
 ## Despliegue en Render
 

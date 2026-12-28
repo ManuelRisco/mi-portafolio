@@ -8,94 +8,85 @@ import { SectionTitleComponent } from '../../shared/components/section-title/sec
   imports: [SectionTitleComponent, IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="experiencia" class="border-b border-line bg-surface-primary py-16 sm:py-24">
+    <section
+      id="experiencia"
+      class="section-spotlight border-b border-line bg-surface-primary py-16 sm:py-24"
+    >
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <app-section-title
           eyebrow="04 / Trayectoria"
           title="Experiencia profesional"
-          subtitle="Participación en el desarrollo de aplicaciones internas, integración con sistemas ERP, automatización y gestión de bases de datos."
         />
 
-        <!-- Línea de tiempo vertical -->
-        <div class="relative mt-12 pl-6 sm:pl-8">
+        <!-- Cronología vertical refinada -->
+        <div class="relative mt-12 space-y-8">
           <div
-            class="absolute bottom-2 left-2.5 top-2 w-px bg-line sm:left-3"
+            class="absolute bottom-4 left-3 top-4 w-px bg-line md:left-[220px]"
             aria-hidden="true"
           ></div>
 
-          <div class="space-y-8">
-            @for (item of experiences; track item.id) {
-              <article class="relative">
-                <!-- Marcador en la línea temporal -->
+          @for (item of experiences; track item.id) {
+            <article class="relative grid grid-cols-1 gap-4 pl-10 md:grid-cols-12 md:gap-8 md:pl-0">
+              <!-- Columna izquierda de fecha y ubicación en escritorio -->
+              <div class="md:col-span-3 md:pr-8 md:text-right">
                 <span
-                  class="absolute -left-[22px] top-6 flex h-4 w-4 items-center justify-center rounded-full border-2 bg-surface-primary sm:-left-[26px]"
-                  [class]="item.isCurrent ? 'border-brand-violet' : 'border-line-strong'"
-                  aria-hidden="true"
+                  class="inline-flex items-center rounded-lg border border-line bg-surface-card px-3 py-1 font-mono text-xs font-medium text-ink-primary"
                 >
-                  @if (item.isCurrent) {
-                    <span class="h-1.5 w-1.5 rounded-full bg-brand-violet"></span>
-                  }
+                  {{ item.period }}
                 </span>
+                <p class="mt-2 flex items-center gap-1.5 text-sm text-ink-secondary md:justify-end">
+                  <app-icon name="map-pin" sizeClass="h-3.5 w-3.5 shrink-0" />
+                  <span>{{ item.location }}</span>
+                </p>
+              </div>
 
-                <div class="surface-card rounded-2xl p-6 sm:p-7">
-                  <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
-                    <div>
-                      <div class="flex flex-wrap items-center gap-2.5">
-                        <h3 class="text-lg font-semibold text-ink-primary">
-                          {{ item.company }}
-                        </h3>
-                        @if (item.isCurrent) {
-                          <span
-                            class="inline-flex items-center gap-1.5 rounded-full border border-brand-violet/30 bg-brand-violet/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-brand-violet"
-                          >
-                            <span class="h-1.5 w-1.5 rounded-full bg-brand-violet"></span>
-                            Actualidad
-                          </span>
-                        }
-                      </div>
-                      <p class="mt-1 text-sm font-medium text-brand-blue">
-                        {{ item.role }}
-                      </p>
-                    </div>
+              <!-- Nodo sobre el eje cronológico -->
+              <span
+                class="absolute left-[5px] top-2.5 flex h-4 w-4 items-center justify-center rounded-full border-2 bg-surface-primary md:left-[212px]"
+                [class]="item.isCurrent ? 'border-brand-violet' : 'border-line-strong'"
+                aria-hidden="true"
+              >
+                @if (item.isCurrent) {
+                  <span class="h-1.5 w-1.5 rounded-full bg-brand-violet"></span>
+                }
+              </span>
 
-                    <div class="flex flex-col items-start gap-1 sm:items-end">
-                      <span
-                        class="rounded-md border border-line bg-surface-secondary px-2.5 py-1 font-mono text-xs text-ink-primary"
-                      >
-                        {{ item.period }}
-                      </span>
-                      <span class="inline-flex items-center gap-1 text-xs text-ink-secondary">
-                        <app-icon name="map-pin" sizeClass="h-3 w-3" />
-                        {{ item.location }}
-                      </span>
-                    </div>
+              <!-- Tarjeta de contenido -->
+              <div class="surface-card rounded-2xl p-6 md:col-span-9">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 class="text-lg font-bold text-ink-primary sm:text-xl">
+                      {{ item.company }}
+                    </h3>
+                    <p class="mt-0.5 text-sm font-semibold text-brand-blue sm:text-base">
+                      {{ item.role }}
+                    </p>
                   </div>
 
-                  <ul class="mt-5 space-y-2.5">
-                    @for (responsibility of item.responsibilities; track responsibility) {
-                      <li class="flex items-start gap-2.5 text-sm leading-relaxed text-ink-secondary">
-                        <span
-                          class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-blue/80"
-                          aria-hidden="true"
-                        ></span>
-                        <span>{{ responsibility }}</span>
-                      </li>
-                    }
-                  </ul>
-
-                  <div class="mt-5 flex flex-wrap gap-2 border-t border-line pt-4">
-                    @for (tech of item.technologies; track tech) {
-                      <span
-                        class="rounded-md border border-line bg-surface-secondary px-2.5 py-1 font-mono text-[11px] text-ink-secondary"
-                      >
-                        {{ tech }}
-                      </span>
-                    }
-                  </div>
+                  @if (item.isCurrent) {
+                    <span
+                      class="inline-flex items-center gap-1.5 rounded-full border border-brand-violet/30 bg-brand-violet/10 px-3 py-1 font-mono text-xs font-medium text-brand-violet"
+                    >
+                      <span class="h-1.5 w-1.5 rounded-full bg-brand-violet"></span>
+                      Actualidad
+                    </span>
+                  }
                 </div>
-              </article>
-            }
-          </div>
+
+                <ul class="mt-4 space-y-2">
+                  @for (responsibility of item.responsibilities; track responsibility) {
+                    <li class="flex items-start gap-2.5 text-sm leading-relaxed text-ink-secondary sm:text-base">
+                      <span
+                        class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-blue"
+                        aria-hidden="true"
+                      ></span>
+                      <span>{{ responsibility }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            </article>
+          }
         </div>
       </div>
     </section>
