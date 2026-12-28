@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 
 /**
  * Sincroniza la sección activa en la barra de navegación y aplica un enfoque visual
- * temporal (spotlight) cuando el usuario navega hacia una sección específica.
+ * temporal (spotlight) exclusivamente cuando el usuario navega mediante botones/enlaces.
  */
 @Injectable({
   providedIn: 'root',
@@ -15,6 +15,7 @@ export class NavigationStateService {
   private readonly router = inject(Router);
 
   private highlightTimer: number | null = null;
+  private pendingButtonHighlight: string | null = null;
 
   readonly activeSection = signal<string>('inicio');
   readonly isHomeActive = signal<boolean>(true);
@@ -47,9 +48,14 @@ export class NavigationStateService {
       return;
     }
 
-    void this.router.navigate(['/'], { fragment: sectionId }).then(() => {
-      this.triggerHighlight(sectionId);
-    });
+    this.pendingButtonHighlight = sectionId;
+    void this.router.navigate(['/'], { fragment: sectionId });
+  }
+
+  consumePendingHighlight(): string | null {
+    const pending = this.pendingButtonHighlight;
+    this.pendingButtonHighlight = null;
+    return pending;
   }
 
   triggerHighlight(sectionId: string): void {

@@ -16,6 +16,8 @@ export interface PersonalProfile {
   shortName: string;
   roleTitle: string;
   location: string;
+  profileImage: string;
+  profileImageAlt: string;
   heroGreeting: string;
   heroDescription: string;
   aboutParagraphs: string[];

@@ -5,6 +5,7 @@ import {
   DestroyRef,
   HostListener,
   PLATFORM_ID,
+  afterNextRender,
   inject,
   signal,
 } from '@angular/core';
@@ -21,11 +22,19 @@ import { ThemeSelectorComponent } from '../../shared/components/theme-selector/t
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <header
-      class="sticky top-0 z-40 border-b border-line backdrop-blur-md transition-colors"
+      class="fixed inset-x-0 top-0 z-40 border-b backdrop-blur-xl transition-all duration-200"
+      [class]="
+        isScrolled()
+          ? 'border-line shadow-sm'
+          : 'border-line/70'
+      "
       style="background-color: var(--navbar-bg)"
     >
-      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <!-- Nombre tipográfico sin icono MR -->
+      <div
+        class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 transition-all duration-200 sm:px-6 lg:px-8"
+        [class]="isScrolled() ? 'h-16' : 'h-16 sm:h-[72px]'"
+      >
+        <!-- Nombre tipográfico sin icono -->
         <a
           [routerLink]="['/']"
           fragment="inicio"
@@ -36,27 +45,24 @@ import { ThemeSelectorComponent } from '../../shared/components/theme-selector/t
           {{ profile.shortName }}
         </a>
 
-        <!-- Navegación escritorio -->
-        <nav aria-label="Navegación principal" class="hidden items-center gap-1 lg:flex">
+        <!-- Navegación escritorio en cápsula sobria -->
+        <nav
+          aria-label="Navegación principal"
+          class="hidden items-center gap-1 rounded-full border border-line/80 bg-surface-secondary/75 p-1 lg:flex"
+        >
           @for (item of navItems; track item.id) {
             <a
               [routerLink]="['/']"
               [fragment]="item.fragment"
               (click)="navigateTo($event, item.fragment)"
-              class="relative rounded-lg px-3 py-1.5 text-sm font-medium transition-colors"
+              class="rounded-full px-3.5 py-1.5 text-sm transition-all"
               [class]="
                 navState.activeSection() === item.id
-                  ? 'bg-surface-elevated/80 text-ink-primary'
-                  : 'text-ink-secondary hover:bg-surface-elevated/50 hover:text-ink-primary'
+                  ? 'bg-surface-card font-semibold text-ink-primary shadow-xs'
+                  : 'font-medium text-ink-secondary hover:text-ink-primary'
               "
             >
               {{ item.label }}
-              @if (navState.activeSection() === item.id) {
-                <span
-                  class="absolute inset-x-3 -bottom-[1px] h-0.5 rounded-full bg-brand-violet"
-                  aria-hidden="true"
-                ></span>
-              }
             </a>
           }
         </nav>
@@ -67,7 +73,7 @@ import { ThemeSelectorComponent } from '../../shared/components/theme-selector/t
             type="button"
             (click)="cvDownload.downloadCv()"
             [disabled]="cvDownload.isChecking()"
-            class="hidden h-9 items-center gap-1.5 rounded-lg border border-line bg-surface-card px-3.5 text-sm font-semibold text-ink-primary transition-colors hover:border-brand-violet hover:text-brand-violet disabled:opacity-60 sm:inline-flex cursor-pointer"
+            class="hidden h-9 items-center gap-1.5 rounded-xl border border-line bg-surface-card px-3.5 text-sm font-semibold text-ink-primary transition-colors hover:border-brand-violet hover:text-brand-violet disabled:opacity-60 sm:inline-flex cursor-pointer"
           >
             <app-icon name="download" sizeClass="h-4 w-4" />
             <span>Descargar CV</span>
@@ -81,7 +87,7 @@ import { ThemeSelectorComponent } from '../../shared/components/theme-selector/t
             [attr.aria-expanded]="sidebarOpen()"
             aria-controls="mobile-sidebar"
             aria-label="Abrir barra lateral de navegación"
-            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface-secondary text-ink-primary transition-colors hover:border-line-strong lg:hidden cursor-pointer"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface-secondary text-ink-primary transition-colors hover:border-line-strong lg:hidden cursor-pointer"
           >
             <app-icon name="menu" sizeClass="h-4 w-4" />
           </button>
@@ -92,14 +98,12 @@ import { ThemeSelectorComponent } from '../../shared/components/theme-selector/t
     <!-- Sidebar móvil -->
     @if (sidebarOpen()) {
       <div class="fixed inset-0 z-50 flex justify-end lg:hidden">
-        <!-- Backdrop -->
         <div
           (click)="closeSidebar()"
           class="fixed inset-0 bg-black/55 backdrop-blur-xs"
           aria-hidden="true"
         ></div>
 
-        <!-- Panel lateral derecho -->
         <aside
           id="mobile-sidebar"
           role="dialog"
@@ -131,7 +135,7 @@ import { ThemeSelectorComponent } from '../../shared/components/theme-selector/t
                   class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-base font-medium transition-colors"
                   [class]="
                     navState.activeSection() === item.id
-                      ? 'bg-surface-elevated text-ink-primary font-semibold'
+                      ? 'bg-surface-elevated font-semibold text-ink-primary'
                       : 'text-ink-secondary hover:bg-surface-elevated/60 hover:text-ink-primary'
                   "
                 >
@@ -171,9 +175,23 @@ export class NavbarComponent {
   private readonly destroyRef = inject(DestroyRef);
 
   readonly sidebarOpen = signal(false);
+  readonly isScrolled = signal(false);
 
   constructor() {
+    if (isPlatformBrowser(this.platformId)) {
+      afterNextRender(() => {
+        this.updateScrollState();
+      });
+    }
     this.destroyRef.onDestroy(() => this.setBodyLocked(false));
+  }
+
+  @HostListener('window:scroll')
+  onWindowScroll(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+    this.updateScrollState();
   }
 
   openSidebar(): void {
@@ -207,6 +225,11 @@ export class NavbarComponent {
     if (this.sidebarOpen()) {
       this.closeSidebar();
     }
+  }
+
+  private updateScrollState(): void {
+    const scrollY = this.document.defaultView?.scrollY ?? 0;
+    this.isScrolled.set(scrollY > 12);
   }
 
   private setBodyLocked(locked: boolean): void {

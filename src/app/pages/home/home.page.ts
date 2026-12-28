@@ -7,8 +7,6 @@ import {
   afterNextRender,
   inject,
 } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute } from '@angular/router';
 import { NAV_ITEMS, PERSONAL_PROFILE } from '../../core/data/portfolio.data';
 import { NavigationStateService } from '../../core/services/navigation-state.service';
 import { SeoService } from '../../core/services/seo.service';
@@ -59,7 +57,6 @@ import { SkillsComponent } from '../../sections/skills/skills.component';
 export class HomePage {
   private readonly seo = inject(SeoService);
   readonly navState = inject(NavigationStateService);
-  private readonly route = inject(ActivatedRoute);
   private readonly document = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
@@ -76,17 +73,18 @@ export class HomePage {
     });
 
     if (isPlatformBrowser(this.platformId)) {
-      this.route.fragment
-        .pipe(takeUntilDestroyed(this.destroyRef))
-        .subscribe((fragment) => {
-          if (fragment) {
-            this.navState.setActiveSection(fragment);
-            this.navState.triggerHighlight(fragment);
-          }
-        });
-
       afterNextRender(() => {
         this.setupSectionObserver();
+
+        const pendingSection = this.navState.consumePendingHighlight();
+        if (pendingSection) {
+          const target = this.document.getElementById(pendingSection);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          this.navState.setActiveSection(pendingSection);
+          this.navState.triggerHighlight(pendingSection);
+        }
       });
     }
   }

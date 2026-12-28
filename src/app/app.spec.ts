@@ -9,6 +9,7 @@ import {
   getProjectBySlug,
 } from './core/data/projects.data';
 import { AlertModalService } from './core/services/alert-modal.service';
+import { NavigationStateService } from './core/services/navigation-state.service';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -34,8 +35,8 @@ describe('App', () => {
   });
 });
 
-describe('Portfolio data and AlertModalService', () => {
-  it('should expose the three expected projects and exact CV path', () => {
+describe('Portfolio data and services', () => {
+  it('should expose the three expected projects, profile image, and exact CV path', () => {
     expect(PROJECTS).toHaveLength(3);
     expect(PROJECT_SLUGS).toEqual([
       'eco-pizza',
@@ -43,6 +44,7 @@ describe('Portfolio data and AlertModalService', () => {
       'sistema-documental',
     ]);
     expect(PERSONAL_PROFILE.cvPath).toBe('/documents/CV_Manuel_Risco.pdf');
+    expect(PERSONAL_PROFILE.profileImage).toBe('/images/profile/fabrizzio_risco.webp');
     expect(PERSONAL_PROFILE.shortName).toBe('Fabrizzio Risco');
     expect(PERSONAL_PROFILE.roleTitle).toBe('Ingeniero de Sistemas');
   });
@@ -73,5 +75,11 @@ describe('Portfolio data and AlertModalService', () => {
 
     modal.close();
     expect(modal.state()).toBeNull();
+  });
+
+  it('should start NavigationStateService without section highlight on initial page load', () => {
+    const navState = TestBed.inject(NavigationStateService);
+    expect(navState.highlightedSection()).toBeNull();
+    expect(navState.consumePendingHighlight()).toBeNull();
   });
 });

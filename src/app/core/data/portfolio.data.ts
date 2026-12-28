@@ -20,6 +20,8 @@ export const PERSONAL_PROFILE: PersonalProfile = {
   shortName: 'Fabrizzio Risco',
   roleTitle: 'Ingeniero de Sistemas',
   location: 'Lima, Perú',
+  profileImage: '/images/profile/fabrizzio_risco.webp',
+  profileImageAlt: 'Fotografía profesional de Manuel Fabrizzio Risco Gil',
   heroGreeting: 'Hola, soy Manuel Fabrizzio Risco Gil.',
   heroDescription:
     'Desarrollo aplicaciones web, automatizo procesos empresariales e integro sistemas orientados a mejorar la eficiencia operativa.',
