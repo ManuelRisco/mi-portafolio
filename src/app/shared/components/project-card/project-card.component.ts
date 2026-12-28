@@ -29,15 +29,9 @@ import { TechnologyBadgeComponent } from '../technology-badge/technology-badge.c
           <div
             role="img"
             [attr.aria-label]="project().coverAlt"
-            class="relative flex h-full w-full flex-col justify-between bg-tech-grid p-5"
+            class="relative flex h-full w-full items-center justify-center bg-tech-grid p-5"
           >
-            <span
-              class="w-fit rounded-md border border-line bg-surface-card/95 px-2.5 py-1 font-mono text-xs font-medium text-brand-violet"
-            >
-              {{ project().architectureType }}
-            </span>
-
-            <div class="my-auto flex items-center justify-center gap-2 py-2 sm:gap-3">
+            <div class="flex w-full items-center justify-center gap-2 py-2 sm:gap-3">
               @for (node of previewNodes(); track node.id; let isLast = $last) {
                 <div
                   class="flex min-w-0 flex-1 flex-col items-center rounded-xl border border-line bg-surface-card/95 px-2.5 py-2 text-center shadow-xs transition-colors group-hover:border-line-strong"
