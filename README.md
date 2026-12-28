@@ -1,59 +1,52 @@
-# MiPortafolio
+# Portafolio Profesional — Manuel Fabrizzio Risco Gil
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+Aplicación web desarrollada con **Angular 22**, **TypeScript**, **Tailwind CSS v4** y **Angular SSR / Prerendering**, diseñada para presentar el perfil profesional de **Manuel Fabrizzio Risco Gil — Desarrollador de Software** junto con páginas individuales de documentación técnica para cada proyecto.
 
-## Development server
+## Requisitos del entorno
 
-To start a local development server, run:
+- **Node.js:** `>= 22` (verificado con `v24.18.0`)
+- **npm:** `>= 10` (verificado con `11.16.0`)
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Comandos principales
 
 ```bash
-ng generate component component-name
+# Instalar dependencias
+npm install
+
+# Servidor de desarrollo (CSR con recarga en vivo)
+npm start
+
+# Ejecutar pruebas unitarias (Vitest)
+npx ng test --watch=false
+
+# Compilación de producción (incluye SSR y prerenderizado estático de rutas)
+npm run build
+
+# Ejecutar el servidor SSR compilado en producción (por defecto en http://localhost:4000)
+npm run serve:ssr:mi-portafolio
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Rutas implementadas y prerenderizadas
 
-```bash
-ng generate --help
-```
+- `/` — Página principal (Hero, Sobre mí, Stack tecnológico, Proyectos destacados, Experiencia profesional, Educación y Contacto)
+- `/proyectos/eco-pizza` — Eco Pizza — Plataforma Web E-commerce y Gestión Comercial
+- `/proyectos/notificaciones-stock` — Sistema de Notificaciones de Stock — Tecnofilm
+- `/proyectos/reconocimiento-emociones` — Reconocimiento de Emociones Faciales con CNN
+- `/proyectos/sistema-documental` — Sistema de Gestión Documental
 
-## Building
+## Cómo completar datos reales y capturas
 
-To build the project run:
+1. **Datos de contacto y enlaces:**
+   Edita `CONTACT_CONFIG` en `src/app/core/data/portfolio.data.ts`, reemplazando los valores de correo, GitHub, LinkedIn y WhatsApp y cambiando `isPlaceholder` a `false`.
+2. **Currículum Vitae (PDF):**
+   Coloca tu archivo en `public/documents/cv-manuel-risco.pdf`. El botón **Descargar CV** detecta automáticamente cuando el PDF está disponible.
+3. **Capturas reales de proyectos:**
+   Agrega tus imágenes (`.webp` o `.avif`) dentro de `public/images/projects/<slug>/` y actualiza `coverIsPlaceholder: false` y `isPlaceholder: false` en el proyecto correspondiente dentro de `src/app/core/data/projects.data.ts`.
 
-```bash
-ng build
-```
+## Despliegue en Render
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+El repositorio incluye `render.yaml` configurado para **Render Web Service (Node.js + SSR)**:
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- **Build Command:** `npm ci && npm run build`
+- **Start Command:** `npm run serve:ssr:mi-portafolio`
+- `src/server.ts` escucha automáticamente la variable de entorno `PORT` asignada por Render.

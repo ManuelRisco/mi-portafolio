@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: portafolio-manuel-risco
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm run serve:ssr:mi-portafolio
+    envVars:
+      - key: NODE_ENV
+        value: production

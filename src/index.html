@@ -1,13 +1,79 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>Portafolio - Fabrizzio Risco</title>
-  <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-</head>
-<body>
-  <app-root></app-root>
-</body>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Manuel Fabrizzio Risco Gil — Desarrollador de Software</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Portafolio profesional de Manuel Fabrizzio Risco Gil, Desarrollador de Software especializado en aplicaciones web, integración de sistemas empresariales, automatización de procesos y bases de datos."
+    />
+    <meta name="author" content="Manuel Fabrizzio Risco Gil" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F8FAFC" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0D12" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:title" content="Manuel Fabrizzio Risco Gil — Desarrollador de Software" />
+    <meta
+      property="og:description"
+      content="Proyectos, arquitectura técnica, experiencia profesional y stack tecnológico de Manuel Fabrizzio Risco Gil."
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Manuel Fabrizzio Risco Gil — Desarrollador de Software" />
+    <meta
+      name="twitter:description"
+      content="Portafolio profesional y documentación técnica de proyectos de software."
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg" />
+    <link rel="alternate icon" type="image/x-icon" href="favicon.ico" />
+
+    <!-- Tipografía: Inter y JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Inicialización síncrona de tema para evitar parpadeos (FOUC) -->
+    <script>
+      (function () {
+        var STORAGE_KEY = 'portfolio-theme-preference';
+        var preference = 'system';
+        try {
+          var stored = window.localStorage.getItem(STORAGE_KEY);
+          if (stored === 'light' || stored === 'dark' || stored === 'system') {
+            preference = stored;
+          }
+        } catch (e) {}
+
+        var systemDark = false;
+        try {
+          systemDark =
+            typeof window.matchMedia === 'function' &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+        } catch (e) {}
+
+        var resolved = preference === 'system' ? (systemDark ? 'dark' : 'light') : preference;
+        var root = document.documentElement;
+        if (resolved === 'dark') {
+          root.classList.add('dark');
+        } else {
+          root.classList.remove('dark');
+        }
+        root.setAttribute('data-theme', resolved);
+        root.style.colorScheme = resolved;
+      })();
+    </script>
+  </head>
+  <body class="bg-surface-primary text-ink-primary antialiased selection:bg-brand-violet/20 selection:text-ink-primary">
+    <app-root></app-root>
+  </body>
 </html>

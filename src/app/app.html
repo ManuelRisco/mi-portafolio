@@ -1,10 +1,18 @@
-<app-navbar id="navbar"/>
+<div class="flex min-h-screen flex-col bg-surface-primary text-ink-primary">
+  <a
+    href="#contenido-principal"
+    class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand-violet focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+  >
+    Saltar al contenido principal
+  </a>
 
-<main>
-  <app-informacion-personal id="informacion-personal"/>
-  <app-tecnologias id="tecnologias"/>
-  <app-proyectos id="proyectos"/>
-  <app-experiencia-profesional id="experiencia-profesional"/>
-</main>
+  <app-navbar />
 
-<app-footer></app-footer>
+  <main id="contenido-principal" class="flex-1">
+    <router-outlet />
+  </main>
+
+  <app-footer />
+  <app-back-to-top />
+  <app-toast-container />
+</div>
