@@ -1,0 +1,9 @@
+<section class="proyectos-section">
+    <h2>Proyectos</h2>
+
+    <div class="proyectos-grid">
+        @for (proyecto of proyectos; track proyecto.id) {
+            <app-proyecto-card [proyecto] = "proyecto" />
+        }
+    </div>
+</section>
