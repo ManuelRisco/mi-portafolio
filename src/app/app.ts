@@ -1,11 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { InformacionPersonal } from './sections/informacion-personal/informacion-personal';
-import { ExperienciaProfesional } from './sections/experiencia-profesional/experiencia-profesional';
-import { Footer } from './sections/footer/footer';
-import { Navbar } from './sections/navbar/navbar';
-import { Proyectos } from './sections/proyectos/proyectos';
-import { Tecnologias } from './sections/tecnologias/tecnologias';
+import { InformacionPersonal } from '../components/informacion-personal/informacion-personal';
+import { ExperienciaProfesional } from '../components/experiencia-profesional/experiencia-profesional';
+import { Footer } from '../components/footer/footer';
+import { Navbar } from '../components/navbar/navbar';
+import { Proyectos } from '../components/proyectos/proyectos';
+import { Tecnologias } from '../components/tecnologias/tecnologias';
 
 @Component({
   imports: [RouterOutlet, InformacionPersonal, ExperienciaProfesional, Footer, Navbar, Proyectos, Tecnologias],
