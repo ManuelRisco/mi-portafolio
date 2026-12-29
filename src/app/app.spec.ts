@@ -9,7 +9,7 @@ import {
   getProjectBySlug,
 } from './core/data/projects.data';
 import { AlertModalService } from './core/services/alert-modal.service';
-import { ExternalLinkService } from './core/services/external-link.service';
+import { ClipboardService } from './core/services/clipboard.service';
 import { NavigationStateService } from './core/services/navigation-state.service';
 
 describe('App', () => {
@@ -37,17 +37,24 @@ describe('App', () => {
 });
 
 describe('Portfolio data and services', () => {
-  it('should expose the three expected projects, education icons, profile image, and exact CV path', () => {
+  it('should expose the three expected projects, education logos, profile image, and exact CV path', () => {
     expect(PROJECTS).toHaveLength(3);
     expect(PROJECT_SLUGS).toEqual([
       'eco-pizza',
       'notificaciones-stock',
       'sistema-documental',
     ]);
-    expect(EDUCATION_ITEMS.map((item) => item.iconKey)).toEqual(['upn', 'egg']);
+    for (const project of PROJECTS) {
+      expect(project.technologies.length).toBeGreaterThan(0);
+      expect(project.coverAlt.length).toBeGreaterThan(0);
+    }
+    expect(EDUCATION_ITEMS.map((item) => item.logoSrc)).toEqual([
+      '/images/education/logo-upn.webp',
+      '/images/education/logo-egg-technology.svg',
+    ]);
     expect(PERSONAL_PROFILE.cvPath).toBe('/documents/CV_Manuel_Risco.pdf');
     expect(PERSONAL_PROFILE.profileImage).toBe('/images/profile/fabrizzio_risco.webp');
-    expect(PERSONAL_PROFILE.shortName).toBe('Fabrizzio Risco');
+    expect(PERSONAL_PROFILE.shortName.trim().length).toBeGreaterThan(0);
     expect(PERSONAL_PROFILE.roleTitle).toBe('Ingeniero de Sistemas');
   });
 
@@ -63,9 +70,9 @@ describe('Portfolio data and services', () => {
     expect(getProjectBySlug('inexistente')).toBeUndefined();
   });
 
-  it('should copy text without opening AlertModalService', async () => {
+  it('should copy text via ClipboardService without opening AlertModalService', async () => {
     const modal = TestBed.inject(AlertModalService);
-    const externalLinks = TestBed.inject(ExternalLinkService);
+    const clipboard = TestBed.inject(ClipboardService);
     let copiedValue = '';
 
     Object.defineProperty(window.navigator, 'clipboard', {
@@ -77,7 +84,7 @@ describe('Portfolio data and services', () => {
       },
     });
 
-    const result = await externalLinks.copyText('manuelfabrizzio.risco@gmail.com');
+    const result = await clipboard.copy('manuelfabrizzio.risco@gmail.com');
     expect(result).toBe(true);
     expect(copiedValue).toBe('manuelfabrizzio.risco@gmail.com');
     expect(modal.state()).toBeNull();

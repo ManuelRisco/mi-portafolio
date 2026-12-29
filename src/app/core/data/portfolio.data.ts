@@ -6,18 +6,18 @@ import {
 } from '../models/portfolio.model';
 
 export const NAV_ITEMS: readonly NavItem[] = [
-  { id: 'inicio', label: 'Inicio', fragment: 'inicio' },
-  { id: 'sobre-mi', label: 'Sobre mí', fragment: 'sobre-mi' },
-  { id: 'tecnologias', label: 'Tecnologías', fragment: 'tecnologias' },
-  { id: 'proyectos', label: 'Proyectos', fragment: 'proyectos' },
-  { id: 'experiencia', label: 'Experiencia', fragment: 'experiencia' },
-  { id: 'educacion', label: 'Educación', fragment: 'educacion' },
-  { id: 'contacto', label: 'Contacto', fragment: 'contacto' },
+  { id: 'inicio', label: 'Inicio' },
+  { id: 'sobre-mi', label: 'Sobre mí' },
+  { id: 'tecnologias', label: 'Tecnologías' },
+  { id: 'proyectos', label: 'Proyectos' },
+  { id: 'experiencia', label: 'Experiencia' },
+  { id: 'educacion', label: 'Educación' },
+  { id: 'contacto', label: 'Contacto' },
 ];
 
 export const PERSONAL_PROFILE: PersonalProfile = {
   fullName: 'Manuel Fabrizzio Risco Gil',
-  shortName: 'Fabrizzio Risco',
+  shortName: 'Manuel Risco',
   roleTitle: 'Ingeniero de Sistemas',
   location: 'Lima, Perú',
   profileImage: '/images/profile/fabrizzio_risco.webp',
@@ -54,10 +54,6 @@ export const PERSONAL_PROFILE: PersonalProfile = {
   cvFileName: 'CV_Manuel_Risco.pdf',
 };
 
-/**
- * Para usar una imagen real propia en lugar del SVG vectorial de UPN o Egg Technology,
- * guarda el archivo en `public/images/education/` y define `logoSrc` y `logoAlt`.
- */
 export const EDUCATION_ITEMS: readonly EducationItem[] = [
   {
     id: 'upn',
@@ -65,7 +61,6 @@ export const EDUCATION_ITEMS: readonly EducationItem[] = [
     program: 'Ingeniería de Sistemas Computacionales',
     period: 'Marzo 2022 – Julio 2027',
     status: '9no ciclo culminado',
-    iconKey: 'upn',
     logoSrc: '/images/education/logo-upn.webp',
     logoAlt: 'Logo de la Universidad Privada del Norte',
   },
@@ -75,7 +70,6 @@ export const EDUCATION_ITEMS: readonly EducationItem[] = [
     program: 'Full Stack Developer',
     period: 'Enero 2024 – Diciembre 2024',
     status: 'Programa de 535 horas',
-    iconKey: 'egg',
     logoSrc: '/images/education/logo-egg-technology.svg',
     logoAlt: 'Logo de Egg Technology',
   },
@@ -89,32 +83,28 @@ export const CONTACT_CONFIG = {
       label: 'Correo electrónico',
       displayValue: 'manuelfabrizzio.risco@gmail.com',
       href: 'mailto:manuelfabrizzio.risco@gmail.com',
-      icon: 'mail',
-      isPlaceholder: false,
+      iconKey: 'gmail',
     },
     {
       id: 'linkedin',
       label: 'LinkedIn',
       displayValue: 'manuel-fabrizzio-risco-gil',
       href: 'https://www.linkedin.com/in/manuel-fabrizzio-risco-gil-ab5602342/',
-      icon: 'linkedin',
-      isPlaceholder: false,
+      iconKey: 'linkedin',
     },
     {
       id: 'github',
       label: 'GitHub',
       displayValue: 'github.com/ManuelRisco',
       href: 'https://github.com/ManuelRisco',
-      icon: 'github',
-      isPlaceholder: false,
+      iconKey: 'github',
     },
     {
       id: 'whatsapp',
       label: 'WhatsApp',
       displayValue: '+51 997 816 290',
       href: 'https://wa.me/51997816290',
-      icon: 'message-circle',
-      isPlaceholder: false,
+      iconKey: 'whatsapp',
     },
   ] satisfies ContactChannel[],
 };

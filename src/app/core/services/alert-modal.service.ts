@@ -1,10 +1,11 @@
-import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { DOCUMENT } from '@angular/common';
 import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
 import { AlertModalState } from '../models/portfolio.model';
+import { setBodyScrollLocked } from '../utils/scroll-lock.util';
 
 /**
  * Servicio centralizado para mostrar alertas en formato modal accesible
- * (descarga de CV, copia de correo y avisos de acción).
+ * ante errores inesperados de descarga de recursos.
  */
 @Injectable({
   providedIn: 'root',
@@ -20,15 +21,11 @@ export class AlertModalService {
       confirmLabel: 'Entendido',
       ...config,
     });
-    if (isPlatformBrowser(this.platformId)) {
-      this.document.body.style.overflow = 'hidden';
-    }
+    setBodyScrollLocked(this.document, this.platformId, true);
   }
 
   close(): void {
     this.state.set(null);
-    if (isPlatformBrowser(this.platformId)) {
-      this.document.body.style.overflow = '';
-    }
+    setBodyScrollLocked(this.document, this.platformId, false);
   }
 }

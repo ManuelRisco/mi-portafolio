@@ -74,7 +74,7 @@ import { TechnologyBadgeComponent } from '../technology-badge/technology-badge.c
           </p>
 
           <div class="mt-5 flex flex-wrap gap-2">
-            @for (tech of project().allTechnologies; track tech.name) {
+            @for (tech of project().technologies; track tech.name) {
               <app-technology-badge
                 [name]="tech.name"
                 [iconKey]="tech.iconKey"

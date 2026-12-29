@@ -2,12 +2,9 @@ import { Project } from '../models/project.model';
 
 export const PROJECTS: readonly Project[] = [
   {
-    id: 'eco-pizza',
     slug: 'eco-pizza',
-    order: 1,
     shortTitle: 'Eco Pizza',
     title: 'Eco Pizza — Plataforma Web E-commerce y Gestión Comercial',
-    category: 'E-commerce y Gestión Comercial',
     architectureType: 'Arquitectura Hexagonal (Backend)',
     summary:
       'Plataforma web para ventas online y operación comercial de un restaurante, desarrollada con Arquitectura Hexagonal en el backend (Spring Boot), Angular, SQL Server y herramientas de DevOps, testing y calidad.',
@@ -20,14 +17,7 @@ export const PROJECTS: readonly Project[] = [
     coverImage: '/images/projects/eco-pizza/portada.webp',
     coverIsPlaceholder: true,
     coverAlt: 'Vista principal de la plataforma Eco Pizza E-commerce y Gestión Comercial',
-    primaryTechnologies: [
-      { name: 'Spring Boot', iconKey: 'spring-boot' },
-      { name: 'Angular', iconKey: 'angular' },
-      { name: 'SQL Server', iconKey: 'sql-server' },
-      { name: 'Docker', iconKey: 'docker' },
-      { name: 'JUnit 5', iconKey: 'junit' },
-    ],
-    allTechnologies: [
+    technologies: [
       { name: 'Spring Boot', iconKey: 'spring-boot', role: 'Framework backend bajo Arquitectura Hexagonal' },
       { name: 'Angular', iconKey: 'angular', role: 'Framework frontend para tienda online y panel administrativo' },
       { name: 'SQL Server', iconKey: 'sql-server', role: 'Base de datos relacional para ventas, recetas e inventario' },
@@ -219,22 +209,12 @@ export const PROJECTS: readonly Project[] = [
         isPlaceholder: true,
       },
     ],
-    externalLinks: [
-      {
-        label: 'Ver repositorio en GitHub',
-        url: 'https://github.com/ManuelRisco/ECO_PIZZA',
-        kind: 'github',
-        isPlaceholder: false,
-      },
-    ],
+    repoUrl: 'https://github.com/ManuelRisco/ECO_PIZZA',
   },
   {
-    id: 'notificaciones-stock',
     slug: 'notificaciones-stock',
-    order: 2,
     shortTitle: 'Notificaciones de Stock — Tecnofilm',
     title: 'Sistema de Notificaciones de Stock — Tecnofilm',
-    category: 'Integración ERP y Automatización',
     architectureType: 'Aplicación Web + Proceso CLI (ERP)',
     summary:
       'Sistema desarrollado con Laravel, SQL Server y Git para monitorear niveles mínimos de inventario en el ERP corporativo, enviar alertas automáticas y visualizar reportes operativos.',
@@ -247,12 +227,7 @@ export const PROJECTS: readonly Project[] = [
     coverImage: '/images/projects/notificaciones-stock/portada.webp',
     coverIsPlaceholder: true,
     coverAlt: 'Vista principal del Sistema de Notificaciones de Stock de Tecnofilm',
-    primaryTechnologies: [
-      { name: 'Laravel', iconKey: 'laravel' },
-      { name: 'SQL Server', iconKey: 'sql-server' },
-      { name: 'Git', iconKey: 'git' },
-    ],
-    allTechnologies: [
+    technologies: [
       { name: 'Laravel', iconKey: 'laravel', role: 'Tablero web, lógica de alertas y comando CLI programable' },
       { name: 'SQL Server', iconKey: 'sql-server', role: 'Base de datos corporativa del ERP consultada en tiempo real' },
       { name: 'Git', iconKey: 'git', role: 'Control de versiones y trazabilidad de cambios' },
@@ -439,22 +414,12 @@ export const PROJECTS: readonly Project[] = [
         isPlaceholder: true,
       },
     ],
-    externalLinks: [
-      {
-        label: 'Ver repositorio en GitHub',
-        url: 'https://github.com/ManuelRisco/sistema-notificaciones',
-        kind: 'github',
-        isPlaceholder: false,
-      },
-    ],
+    repoUrl: 'https://github.com/ManuelRisco/sistema-notificaciones',
   },
   {
-    id: 'sistema-documental',
     slug: 'sistema-documental',
-    order: 3,
     shortTitle: 'Sistema de Gestión Documental',
     title: 'Sistema de Gestión Documental',
-    category: 'Gestión Documental y OCR',
     architectureType: 'Arquitectura en Capas + OCR Asíncrono',
     summary:
       'Aplicación web para el registro, clasificación, versionado inmutable y búsqueda de documentos internos con Spring Boot, Angular 21, MariaDB y Tesseract OCR usando Tess4J.',
@@ -467,13 +432,7 @@ export const PROJECTS: readonly Project[] = [
     coverImage: '/images/projects/sistema-documental/portada.webp',
     coverIsPlaceholder: true,
     coverAlt: 'Vista principal del Sistema de Gestión Documental',
-    primaryTechnologies: [
-      { name: 'Spring Boot', iconKey: 'spring-boot' },
-      { name: 'Angular 21', iconKey: 'angular' },
-      { name: 'MariaDB', iconKey: 'mariadb' },
-      { name: 'Tesseract OCR (Tess4J)', iconKey: 'tesseract' },
-    ],
-    allTechnologies: [
+    technologies: [
       { name: 'Spring Boot', iconKey: 'spring-boot', role: 'Backend API REST, seguridad, versionado y pipeline asíncrono' },
       { name: 'Angular 21', iconKey: 'angular', role: 'Interfaz web para carga, clasificación y búsqueda documental' },
       { name: 'MariaDB', iconKey: 'mariadb', role: 'Persistencia de metadatos, versiones, auditoría e índices FULLTEXT' },
@@ -640,14 +599,7 @@ export const PROJECTS: readonly Project[] = [
         isPlaceholder: true,
       },
     ],
-    externalLinks: [
-      {
-        label: 'Ver repositorio en GitHub',
-        url: 'https://github.com/ManuelRisco/sistema-gestion-documental',
-        kind: 'github',
-        isPlaceholder: false,
-      },
-    ],
+    repoUrl: 'https://github.com/ManuelRisco/sistema-gestion-documental',
   },
 ];
 

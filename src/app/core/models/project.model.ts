@@ -10,12 +10,6 @@ export interface ProjectFeature {
   icon: string;
 }
 
-export interface ProjectModule {
-  name: string;
-  layer: string;
-  description: string;
-}
-
 export type ArchitectureNodeKind =
   | 'client'
   | 'gateway'
@@ -40,9 +34,6 @@ export interface ArchitectureEdge {
   to: string;
   label?: string;
   bidirectional?: boolean;
-  dashed?: boolean;
-  labelOffsetX?: number;
-  labelOffsetY?: number;
 }
 
 export interface ArchitectureDiagramSpec {
@@ -84,26 +75,15 @@ export interface ProjectVideoItem {
   title: string;
   description: string;
   src: string;
-  poster?: string;
   alt: string;
   durationLabel?: string;
   isPlaceholder: boolean;
 }
 
-export interface ProjectExternalLink {
-  label: string;
-  url: string;
-  kind: 'github' | 'demo' | 'docs';
-  isPlaceholder?: boolean;
-}
-
 export interface Project {
-  id: string;
   slug: string;
-  order: number;
   shortTitle: string;
   title: string;
-  category: string;
   architectureType: string;
   summary: string;
   overview: string;
@@ -112,12 +92,11 @@ export interface Project {
   coverImage: string;
   coverIsPlaceholder: boolean;
   coverAlt: string;
-  primaryTechnologies: TechBadgeSpec[];
-  allTechnologies: TechBadgeSpec[];
+  technologies: TechBadgeSpec[];
   features: ProjectFeature[];
   architectureDiagram: ArchitectureDiagramSpec;
   flowDiagram: FlowDiagramSpec;
   videos: ProjectVideoItem[];
   gallery: ProjectGalleryItem[];
-  externalLinks: ProjectExternalLink[];
+  repoUrl?: string;
 }

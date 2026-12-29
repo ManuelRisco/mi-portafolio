@@ -1,4 +1,4 @@
-import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -11,6 +11,7 @@ import {
   signal,
 } from '@angular/core';
 import { ProjectGalleryItem } from '../../../core/models/project.model';
+import { setBodyScrollLocked } from '../../../core/utils/scroll-lock.util';
 import { IconComponent } from '../icon/icon.component';
 
 @Component({
@@ -212,18 +213,18 @@ export class ImageGalleryComponent {
 
   constructor() {
     this.destroyRef.onDestroy(() => {
-      this.setBodyScrollLocked(false);
+      setBodyScrollLocked(this.document, this.platformId, false);
     });
   }
 
   openLightbox(index: number): void {
     this.activeIndex.set(index);
-    this.setBodyScrollLocked(true);
+    setBodyScrollLocked(this.document, this.platformId, true);
   }
 
   closeLightbox(): void {
     this.activeIndex.set(null);
-    this.setBodyScrollLocked(false);
+    setBodyScrollLocked(this.document, this.platformId, false);
   }
 
   prev(): void {
@@ -280,12 +281,5 @@ export class ImageGalleryComponent {
       event.preventDefault();
       this.next();
     }
-  }
-
-  private setBodyScrollLocked(locked: boolean): void {
-    if (!isPlatformBrowser(this.platformId)) {
-      return;
-    }
-    this.document.body.style.overflow = locked ? 'hidden' : '';
   }
 }

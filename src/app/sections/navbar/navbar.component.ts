@@ -13,6 +13,7 @@ import { RouterLink } from '@angular/router';
 import { NAV_ITEMS, PERSONAL_PROFILE } from '../../core/data/portfolio.data';
 import { CvDownloadService } from '../../core/services/cv-download.service';
 import { NavigationStateService } from '../../core/services/navigation-state.service';
+import { setBodyScrollLocked } from '../../core/utils/scroll-lock.util';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { ThemeSelectorComponent } from '../../shared/components/theme-selector/theme-selector.component';
 
@@ -23,29 +24,13 @@ import { ThemeSelectorComponent } from '../../shared/components/theme-selector/t
   template: `
     <header
       class="fixed inset-x-0 top-0 z-40 border-b backdrop-blur-xl transition-all duration-200"
-      [class]="
-        isScrolled()
-          ? 'border-line shadow-sm'
-          : 'border-line/70'
-      "
+      [class]="isScrolled() ? 'border-line shadow-sm' : 'border-line/70'"
       style="background-color: var(--navbar-bg)"
     >
       <div
         class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 transition-all duration-200 sm:px-6 lg:px-8"
         [class]="isScrolled() ? 'h-16' : 'h-16 sm:h-[72px]'"
       >
-        <!-- Nombre tipográfico sin icono -->
-        <a
-          [routerLink]="['/']"
-          fragment="inicio"
-          (click)="navigateTo($event, 'inicio')"
-          class="rounded-lg py-1 pr-2 text-base font-bold tracking-tight text-ink-primary transition-colors hover:text-brand-violet sm:text-lg"
-          aria-label="Inicio — Fabrizzio Risco"
-        >
-          {{ profile.shortName }}
-        </a>
-
-        <!-- Navegación escritorio en cápsula sobria -->
         <nav
           aria-label="Navegación principal"
           class="hidden items-center gap-1 rounded-full border border-line/80 bg-surface-secondary/75 p-1 lg:flex"
@@ -53,8 +38,8 @@ import { ThemeSelectorComponent } from '../../shared/components/theme-selector/t
           @for (item of navItems; track item.id) {
             <a
               [routerLink]="['/']"
-              [fragment]="item.fragment"
-              (click)="navigateTo($event, item.fragment)"
+              [fragment]="item.id"
+              (click)="navigateTo($event, item.id)"
               class="rounded-full px-3.5 py-1.5 text-sm transition-all"
               [class]="
                 navState.activeSection() === item.id
@@ -67,7 +52,6 @@ import { ThemeSelectorComponent } from '../../shared/components/theme-selector/t
           }
         </nav>
 
-        <!-- Acciones derechas -->
         <div class="flex items-center gap-2.5">
           <button
             type="button"
@@ -136,8 +120,8 @@ import { ThemeSelectorComponent } from '../../shared/components/theme-selector/t
             @for (item of navItems; track item.id) {
               <a
                 [routerLink]="['/']"
-                [fragment]="item.fragment"
-                (click)="navigateFromSidebar($event, item.fragment)"
+                [fragment]="item.id"
+                (click)="navigateFromSidebar($event, item.id)"
                 class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-base font-medium transition-colors"
                 [class]="
                   navState.activeSection() === item.id
@@ -188,7 +172,9 @@ export class NavbarComponent {
         this.updateScrollState();
       });
     }
-    this.destroyRef.onDestroy(() => this.setBodyLocked(false));
+    this.destroyRef.onDestroy(() =>
+      setBodyScrollLocked(this.document, this.platformId, false),
+    );
   }
 
   @HostListener('window:scroll')
@@ -201,23 +187,23 @@ export class NavbarComponent {
 
   openSidebar(): void {
     this.sidebarOpen.set(true);
-    this.setBodyLocked(true);
+    setBodyScrollLocked(this.document, this.platformId, true);
   }
 
   closeSidebar(): void {
     this.sidebarOpen.set(false);
-    this.setBodyLocked(false);
+    setBodyScrollLocked(this.document, this.platformId, false);
   }
 
-  navigateTo(event: Event, fragment: string): void {
+  navigateTo(event: Event, sectionId: string): void {
     event.preventDefault();
-    this.navState.navigateToSection(fragment);
+    this.navState.navigateToSection(sectionId);
   }
 
-  navigateFromSidebar(event: Event, fragment: string): void {
+  navigateFromSidebar(event: Event, sectionId: string): void {
     event.preventDefault();
     this.closeSidebar();
-    this.navState.navigateToSection(fragment);
+    this.navState.navigateToSection(sectionId);
   }
 
   downloadCvFromSidebar(): void {
@@ -235,12 +221,5 @@ export class NavbarComponent {
   private updateScrollState(): void {
     const scrollY = this.document.defaultView?.scrollY ?? 0;
     this.isScrolled.set(scrollY > 12);
-  }
-
-  private setBodyLocked(locked: boolean): void {
-    if (!isPlatformBrowser(this.platformId)) {
-      return;
-    }
-    this.document.body.style.overflow = locked ? 'hidden' : '';
   }
 }

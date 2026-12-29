@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 import { CONTACT_CONFIG } from '../../core/data/portfolio.data';
 import { ContactChannel } from '../../core/models/portfolio.model';
-import { ExternalLinkService } from '../../core/services/external-link.service';
+import { ClipboardService } from '../../core/services/clipboard.service';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { SectionTitleComponent } from '../../shared/components/section-title/section-title.component';
 import { TechIconComponent } from '../../shared/components/tech-icon/tech-icon.component';
@@ -17,7 +17,7 @@ import { TechIconComponent } from '../../shared/components/tech-icon/tech-icon.c
   imports: [SectionTitleComponent, IconComponent, TechIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="contacto" class="section-spotlight bg-surface-primary py-16 sm:py-24">
+    <section id="contacto" class="bg-surface-primary py-16 sm:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <app-section-title
           eyebrow="06 / Contacto"
@@ -33,7 +33,7 @@ import { TechIconComponent } from '../../shared/components/tech-icon/tech-icon.c
                   class="h-12 w-12 overflow-hidden rounded-xl border border-line"
                 >
                   <app-tech-icon
-                    [iconKey]="channel.id === 'email' ? 'gmail' : channel.id"
+                    [iconKey]="channel.iconKey"
                     sizeClass="h-full w-full"
                   />
                 </div>
@@ -86,7 +86,7 @@ import { TechIconComponent } from '../../shared/components/tech-icon/tech-icon.c
 })
 export class ContactComponent {
   readonly contactConfig = CONTACT_CONFIG;
-  private readonly externalLinks = inject(ExternalLinkService);
+  private readonly clipboard = inject(ClipboardService);
   private readonly destroyRef = inject(DestroyRef);
 
   private copyResetTimer: number | null = null;
@@ -105,7 +105,7 @@ export class ContactComponent {
       return;
     }
 
-    const ok = await this.externalLinks.copyText(channel.displayValue);
+    const ok = await this.clipboard.copy(channel.displayValue);
     if (ok) {
       this.copied.set(true);
       if (typeof window !== 'undefined') {

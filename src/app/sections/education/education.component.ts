@@ -1,16 +1,15 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { EDUCATION_ITEMS } from '../../core/data/portfolio.data';
 import { SectionTitleComponent } from '../../shared/components/section-title/section-title.component';
-import { TechIconComponent } from '../../shared/components/tech-icon/tech-icon.component';
 
 @Component({
   selector: 'app-education',
-  imports: [SectionTitleComponent, TechIconComponent],
+  imports: [SectionTitleComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section
       id="educacion"
-      class="section-spotlight border-b border-line bg-surface-secondary py-16 sm:py-24"
+      class="border-b border-line bg-surface-secondary py-16 sm:py-24"
     >
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <app-section-title
@@ -24,15 +23,11 @@ import { TechIconComponent } from '../../shared/components/tech-icon/tech-icon.c
               <span
                 class="flex h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-line bg-surface-secondary"
               >
-                @if (edu.logoSrc) {
-                  <img
-                    [src]="edu.logoSrc"
-                    [alt]="edu.logoAlt ?? edu.institution"
-                    class="h-full w-full object-cover"
-                  />
-                } @else {
-                  <app-tech-icon [iconKey]="edu.iconKey" sizeClass="h-full w-full" />
-                }
+                <img
+                  [src]="edu.logoSrc"
+                  [alt]="edu.logoAlt"
+                  class="h-full w-full object-cover"
+                />
               </span>
 
               <div class="min-w-0 flex-1">

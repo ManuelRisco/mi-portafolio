@@ -12,13 +12,13 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { PERSONAL_PROFILE } from '../../core/data/portfolio.data';
 import { getAdjacentProjects, getProjectBySlug } from '../../core/data/projects.data';
-import { ExternalLinkService } from '../../core/services/external-link.service';
 import { NavigationStateService } from '../../core/services/navigation-state.service';
 import { SeoService } from '../../core/services/seo.service';
 import { ArchitectureDiagramComponent } from '../../shared/components/architecture-diagram/architecture-diagram.component';
 import { FlowDiagramComponent } from '../../shared/components/flow-diagram/flow-diagram.component';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { ImageGalleryComponent } from '../../shared/components/image-gallery/image-gallery.component';
+import { SectionTitleComponent } from '../../shared/components/section-title/section-title.component';
 import { TechIconComponent } from '../../shared/components/tech-icon/tech-icon.component';
 import { TechnologyBadgeComponent } from '../../shared/components/technology-badge/technology-badge.component';
 import { VideoShowcaseComponent } from '../../shared/components/video-showcase/video-showcase.component';
@@ -41,6 +41,7 @@ const TOC_SECTIONS: readonly TocSection[] = [
   imports: [
     RouterLink,
     IconComponent,
+    SectionTitleComponent,
     TechIconComponent,
     TechnologyBadgeComponent,
     VideoShowcaseComponent,
@@ -80,7 +81,7 @@ const TOC_SECTIONS: readonly TocSection[] = [
               </p>
 
               <div class="mt-6 flex flex-wrap items-center gap-2.5">
-                @for (tech of item.allTechnologies; track tech.name) {
+                @for (tech of item.technologies; track tech.name) {
                   <app-technology-badge
                     [name]="tech.name"
                     [iconKey]="tech.iconKey"
@@ -89,26 +90,19 @@ const TOC_SECTIONS: readonly TocSection[] = [
                 }
               </div>
 
-              @if (item.externalLinks.length) {
-                <div class="mt-6 flex flex-wrap items-center gap-3">
-                  @for (link of item.externalLinks; track link.label) {
-                    <a
-                      [href]="link.url"
-                      [target]="link.isPlaceholder ? null : '_blank'"
-                      [rel]="link.isPlaceholder ? null : 'noopener noreferrer'"
-                      (click)="externalLinks.handleChannelClick($event, { label: link.label, url: link.url, isPlaceholder: link.isPlaceholder })"
-                      class="inline-flex items-center gap-2.5 rounded-xl border border-line bg-surface-card px-5 py-3 text-sm font-semibold text-ink-primary transition-colors hover:border-brand-violet hover:text-brand-violet"
-                    >
-                      @if (link.kind === 'github') {
-                        <span class="inline-flex h-5 w-5 shrink-0 overflow-hidden rounded-md">
-                          <app-tech-icon iconKey="github" sizeClass="h-full w-full" />
-                        </span>
-                      } @else {
-                        <app-icon name="external-link" sizeClass="h-4 w-4" />
-                      }
-                      <span>{{ link.label }}</span>
-                    </a>
-                  }
+              @if (item.repoUrl) {
+                <div class="mt-6">
+                  <a
+                    [href]="item.repoUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2.5 rounded-xl border border-line bg-surface-card px-5 py-3 text-sm font-semibold text-ink-primary transition-colors hover:border-brand-violet hover:text-brand-violet"
+                  >
+                    <span class="inline-flex h-5 w-5 shrink-0 overflow-hidden rounded-md">
+                      <app-tech-icon iconKey="github" sizeClass="h-full w-full" />
+                    </span>
+                    <span>Ver repositorio en GitHub</span>
+                  </a>
                 </div>
               }
             </div>
@@ -117,7 +111,6 @@ const TOC_SECTIONS: readonly TocSection[] = [
 
         <!-- Contenido visual primero + ficha técnica -->
         <div class="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <!-- Índice lateral en escritorio -->
           <aside class="hidden lg:col-span-3 lg:block">
             <nav
               aria-label="Índice del proyecto"
@@ -142,18 +135,13 @@ const TOC_SECTIONS: readonly TocSection[] = [
             </nav>
           </aside>
 
-          <!-- Columna principal -->
           <div class="space-y-14 lg:col-span-9">
-            <!-- 1. Videos y Galería (Protagonista audiovisual) -->
+            <!-- 1. Videos y Galería -->
             <section id="audiovisual" class="space-y-8">
-              <div>
-                <p class="font-mono text-xs uppercase tracking-widest text-brand-violet sm:text-sm">
-                  01 / Contenido visual
-                </p>
-                <h2 class="mt-1.5 text-2xl font-bold text-ink-primary sm:text-3xl">
-                  Videos y capturas del sistema
-                </h2>
-              </div>
+              <app-section-title
+                eyebrow="01 / Contenido visual"
+                title="Videos y capturas del sistema"
+              />
 
               <div class="space-y-4">
                 <h3 class="text-lg font-semibold text-ink-primary">
@@ -172,14 +160,10 @@ const TOC_SECTIONS: readonly TocSection[] = [
 
             <!-- 2. Resumen conciso -->
             <section id="resumen" class="space-y-6">
-              <div>
-                <p class="font-mono text-xs uppercase tracking-widest text-brand-violet sm:text-sm">
-                  02 / Descripción
-                </p>
-                <h2 class="mt-1.5 text-2xl font-bold text-ink-primary sm:text-3xl">
-                  Qué resuelve este proyecto
-                </h2>
-              </div>
+              <app-section-title
+                eyebrow="02 / Descripción"
+                title="Qué resuelve este proyecto"
+              />
 
               <div class="surface-card rounded-2xl p-6">
                 <p class="text-base leading-relaxed text-ink-secondary">
@@ -205,14 +189,10 @@ const TOC_SECTIONS: readonly TocSection[] = [
 
             <!-- 3. Funcionalidades -->
             <section id="funcionalidades" class="space-y-6">
-              <div>
-                <p class="font-mono text-xs uppercase tracking-widest text-brand-violet sm:text-sm">
-                  03 / Capacidades
-                </p>
-                <h2 class="mt-1.5 text-2xl font-bold text-ink-primary sm:text-3xl">
-                  Funcionalidades principales
-                </h2>
-              </div>
+              <app-section-title
+                eyebrow="03 / Capacidades"
+                title="Funcionalidades principales"
+              />
 
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 @for (feature of item.features; track feature.title) {
@@ -237,14 +217,10 @@ const TOC_SECTIONS: readonly TocSection[] = [
 
             <!-- 4. Arquitectura y flujo principal -->
             <section id="arquitectura" class="space-y-6">
-              <div>
-                <p class="font-mono text-xs uppercase tracking-widest text-brand-violet sm:text-sm">
-                  04 / Arquitectura y flujo
-                </p>
-                <h2 class="mt-1.5 text-2xl font-bold text-ink-primary sm:text-3xl">
-                  Diseño técnico del sistema
-                </h2>
-              </div>
+              <app-section-title
+                eyebrow="04 / Arquitectura y flujo"
+                title="Diseño técnico del sistema"
+              />
 
               <app-architecture-diagram [spec]="item.architectureDiagram" />
               <app-flow-diagram [flow]="item.flowDiagram" />
@@ -252,17 +228,13 @@ const TOC_SECTIONS: readonly TocSection[] = [
 
             <!-- 5. Tecnologías -->
             <section id="tecnologias-proyecto" class="space-y-6">
-              <div>
-                <p class="font-mono text-xs uppercase tracking-widest text-brand-violet sm:text-sm">
-                  05 / Stack técnico
-                </p>
-                <h2 class="mt-1.5 text-2xl font-bold text-ink-primary sm:text-3xl">
-                  Tecnologías utilizadas
-                </h2>
-              </div>
+              <app-section-title
+                eyebrow="05 / Stack técnico"
+                title="Tecnologías utilizadas"
+              />
 
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                @for (tech of item.allTechnologies; track tech.name) {
+                @for (tech of item.technologies; track tech.name) {
                   <div class="surface-card flex flex-col justify-between gap-2.5 rounded-xl p-5">
                     <div class="w-fit">
                       <app-technology-badge
@@ -349,7 +321,6 @@ export class ProjectDetailPage {
   private readonly navState = inject(NavigationStateService);
   private readonly document = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);
-  readonly externalLinks = inject(ExternalLinkService);
 
   readonly tocSections = TOC_SECTIONS;
 

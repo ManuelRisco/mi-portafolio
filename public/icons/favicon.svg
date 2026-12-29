@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="MR">
+  <style>
+    .mr-mark {
+      fill: #0E172C;
+    }
+    @media (prefers-color-scheme: dark) {
+      .mr-mark {
+        fill: #F8FAFC;
+      }
+    }
+  </style>
+  <path
+    class="mr-mark"
+    d="M 4 28.1 L 17.7 28.1 L 41.3 59.9 L 65.4 28.1 L 97.4 28.1 A 24.4 24.4 0 0 1 106.0 75.3 L 124 99.9 L 107 99.9 L 79.8 63.2 L 97.4 63.2 A 10.7 10.7 0 0 0 97.4 41.8 L 72.5 41.8 L 41.5 83.5 L 17.7 52.5 L 17.7 99.9 L 4 99.9 Z"
+  />
+  <path
+    class="mr-mark"
+    d="M 61.0 73.4 L 74.7 55.0 L 74.7 99.9 L 61.0 99.9 Z"
+  />
+</svg>

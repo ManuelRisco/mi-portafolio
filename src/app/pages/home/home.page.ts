@@ -66,7 +66,7 @@ export class HomePage {
     this.navState.setActiveSection('inicio');
 
     this.seo.updateMetadata({
-      title: `${PERSONAL_PROFILE.shortName} — ${PERSONAL_PROFILE.roleTitle}`,
+      title: `Inicio - ${PERSONAL_PROFILE.shortName}`,
       description:
         'Portafolio profesional de Manuel Fabrizzio Risco Gil, Ingeniero de Sistemas especializado en aplicaciones web, integración ERP y automatización de procesos.',
       type: 'website',

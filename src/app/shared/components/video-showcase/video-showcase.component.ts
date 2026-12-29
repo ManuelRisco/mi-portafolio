@@ -15,7 +15,6 @@ import { IconComponent } from '../icon/icon.component';
               <video
                 controls
                 preload="metadata"
-                [poster]="video.poster ?? ''"
                 [attr.aria-label]="video.alt"
                 class="h-full w-full bg-black object-contain"
               >

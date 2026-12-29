@@ -10,7 +10,7 @@ import { TechnologyBadgeComponent } from '../../shared/components/technology-bad
   template: `
     <section
       id="tecnologias"
-      class="section-spotlight border-b border-line bg-surface-primary py-16 sm:py-24"
+      class="border-b border-line bg-surface-primary py-16 sm:py-24"
     >
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <app-section-title

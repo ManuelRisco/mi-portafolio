@@ -119,16 +119,14 @@ div[id] {
 }
 
 /* Superficie de tarjeta reutilizable con sombra discreta */
-.surface-card {
+.surface-card,
+.surface-card-interactive {
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-card);
 }
 
 .surface-card-interactive {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
   transition:
     transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.22s ease,
@@ -164,24 +162,6 @@ div[id] {
   }
 }
 
-.section-spotlight {
-  position: relative;
-}
-
-.section-spotlight::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-}
-
-.section-highlighted .section-spotlight::after,
-.section-highlighted::after {
-  opacity: 1;
-  animation: sectionSpotlightPulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
 .section-highlighted {
   position: relative;
   outline: 1px solid var(--accent-violet);
@@ -190,8 +170,15 @@ div[id] {
   transition: box-shadow 0.35s ease, outline-color 0.35s ease;
 }
 
+.section-highlighted::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: sectionSpotlightPulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .section-highlighted .section-spotlight::after,
   .section-highlighted::after {
     animation: none;
   }

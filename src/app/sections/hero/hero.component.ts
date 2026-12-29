@@ -11,7 +11,7 @@ import { IconComponent } from '../../shared/components/icon/icon.component';
   template: `
     <section
       id="inicio"
-      class="section-spotlight relative overflow-hidden border-b border-line bg-surface-primary py-16 sm:py-24 lg:py-28"
+      class="relative overflow-hidden border-b border-line bg-surface-primary py-16 sm:py-24 lg:py-28"
     >
       <div
         class="pointer-events-none absolute inset-0 bg-tech-grid opacity-60"

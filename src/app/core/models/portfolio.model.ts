@@ -1,7 +1,6 @@
 export interface NavItem {
   id: string;
   label: string;
-  fragment: string;
 }
 
 export interface AboutHighlight {
@@ -53,9 +52,8 @@ export interface EducationItem {
   program: string;
   period: string;
   status: string;
-  iconKey: 'upn' | 'egg';
-  logoSrc?: string;
-  logoAlt?: string;
+  logoSrc: string;
+  logoAlt: string;
 }
 
 export interface ContactChannel {
@@ -63,15 +61,11 @@ export interface ContactChannel {
   label: string;
   displayValue: string;
   href: string;
-  icon: 'mail' | 'github' | 'linkedin' | 'message-circle';
-  isPlaceholder: boolean;
+  iconKey: 'gmail' | 'github' | 'linkedin' | 'whatsapp';
 }
 
 export interface AlertModalState {
   title: string;
   description?: string;
-  variant: 'info' | 'success' | 'warning';
   confirmLabel?: string;
-  actionLabel?: string;
-  actionHref?: string;
 }

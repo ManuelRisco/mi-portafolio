@@ -17,7 +17,6 @@ import { BackToTopComponent } from './shared/components/back-to-top/back-to-top.
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './app.html',
-  styleUrl: './app.css',
 })
 export class App {
   protected readonly themeService = inject(ThemeService);

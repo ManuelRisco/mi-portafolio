@@ -4,7 +4,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   selector: 'app-section-title',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div [class]="align() === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-3xl'">
+    <div class="max-w-3xl">
       <p
         class="font-mono text-xs font-semibold tracking-widest uppercase text-brand-violet sm:text-sm"
       >
@@ -27,5 +27,4 @@ export class SectionTitleComponent {
   readonly eyebrow = input.required<string>();
   readonly title = input.required<string>();
   readonly subtitle = input<string>('');
-  readonly align = input<'left' | 'center'>('left');
 }

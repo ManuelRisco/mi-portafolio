@@ -31,7 +31,6 @@ export class CvDownloadService {
         this.alertModal.open({
           title: 'Currículum Vitae no disponible',
           description: `No se encontró el archivo ${PERSONAL_PROFILE.cvFileName} en public/documents/.`,
-          variant: 'warning',
         });
         return;
       }
@@ -47,7 +46,6 @@ export class CvDownloadService {
       this.alertModal.open({
         title: 'Error al acceder al CV',
         description: `No se pudo comprobar el archivo ${PERSONAL_PROFILE.cvFileName}. Intenta nuevamente en unos segundos.`,
-        variant: 'warning',
       });
     } finally {
       this.isChecking.set(false);

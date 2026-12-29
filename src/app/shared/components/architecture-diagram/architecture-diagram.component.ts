@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import {
   ArchitectureDiagramSpec,
-  ArchitectureEdge,
   ArchitectureNode,
   ArchitectureNodeKind,
 } from '../../../core/models/project.model';
@@ -19,7 +18,6 @@ interface ComputedEdge {
   labelY: number;
   label: string;
   bidirectional: boolean;
-  dashed: boolean;
 }
 
 const DEFAULT_WIDTH = 176;
@@ -102,7 +100,6 @@ let nextDiagramUid = 1;
                 [attr.y2]="edge.y2"
                 [attr.stroke]="active ? 'var(--accent-blue)' : 'var(--border-strong)'"
                 [attr.stroke-width]="active ? 2 : 1.5"
-                [attr.stroke-dasharray]="edge.dashed ? '5 4' : null"
                 [attr.marker-end]="'url(#' + (active ? arrowEndId : arrowEndMutedId) + ')'"
                 [attr.marker-start]="edge.bidirectional ? 'url(#' + (active ? arrowEndId : arrowEndMutedId) + ')' : null"
               />
@@ -259,7 +256,7 @@ export class ArchitectureDiagramComponent {
         continue;
       }
 
-      const geometry = this.computeEdgeGeometry(source, target, edge);
+      const geometry = this.computeEdgeGeometry(source, target);
       list.push({
         key: `${edge.from}->${edge.to}`,
         from: edge.from,
@@ -267,7 +264,6 @@ export class ArchitectureDiagramComponent {
         ...geometry,
         label: edge.label ?? '',
         bidirectional: !!edge.bidirectional,
-        dashed: !!edge.dashed,
       });
     }
     return list;
@@ -313,7 +309,6 @@ export class ArchitectureDiagramComponent {
   private computeEdgeGeometry(
     source: ArchitectureNode,
     target: ArchitectureNode,
-    edge: ArchitectureEdge,
   ): {
     x1: number;
     y1: number;
@@ -354,8 +349,8 @@ export class ArchitectureDiagramComponent {
       y1,
       x2,
       y2,
-      labelX: (x1 + x2) / 2 + (edge.labelOffsetX ?? 0),
-      labelY: (y1 + y2) / 2 + (edge.labelOffsetY ?? 0),
+      labelX: (x1 + x2) / 2,
+      labelY: (y1 + y2) / 2,
     };
   }
 }

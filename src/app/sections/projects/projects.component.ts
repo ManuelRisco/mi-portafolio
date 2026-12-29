@@ -10,7 +10,7 @@ import { SectionTitleComponent } from '../../shared/components/section-title/sec
   template: `
     <section
       id="proyectos"
-      class="section-spotlight border-b border-line bg-surface-secondary py-16 sm:py-24"
+      class="border-b border-line bg-surface-secondary py-16 sm:py-24"
     >
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <app-section-title
@@ -20,7 +20,7 @@ import { SectionTitleComponent } from '../../shared/components/section-title/sec
         />
 
         <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          @for (project of projects; track project.id) {
+          @for (project of projects; track project.slug) {
             <app-project-card [project]="project" />
           }
         </div>

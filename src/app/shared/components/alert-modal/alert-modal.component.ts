@@ -24,25 +24,9 @@ import { IconComponent } from '../icon/icon.component';
             <div class="flex items-start justify-between gap-4">
               <div class="flex items-start gap-3.5">
                 <span
-                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-surface-secondary"
-                  [class]="
-                    modal.variant === 'success'
-                      ? 'text-emerald-500'
-                      : modal.variant === 'warning'
-                        ? 'text-amber-500'
-                        : 'text-brand-violet'
-                  "
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-surface-secondary text-amber-500"
                 >
-                  <app-icon
-                    [name]="
-                      modal.variant === 'success'
-                        ? 'check'
-                        : modal.variant === 'warning'
-                          ? 'alert-circle'
-                          : 'info'
-                    "
-                    sizeClass="h-5 w-5"
-                  />
+                  <app-icon name="alert-circle" sizeClass="h-5 w-5" />
                 </span>
 
                 <div>
@@ -70,20 +54,7 @@ import { IconComponent } from '../icon/icon.component';
               </button>
             </div>
 
-            <div class="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-line pt-4">
-              @if (modal.actionLabel && modal.actionHref) {
-                <a
-                  [href]="modal.actionHref"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  (click)="modalService.close()"
-                  class="inline-flex items-center gap-2 rounded-xl border border-line bg-surface-secondary px-4 py-2.5 text-sm font-semibold text-ink-primary transition-colors hover:border-brand-violet hover:text-brand-violet"
-                >
-                  <app-icon name="external-link" sizeClass="h-4 w-4" />
-                  <span>{{ modal.actionLabel }}</span>
-                </a>
-              }
-
+            <div class="mt-6 flex justify-end border-t border-line pt-4">
               <button
                 type="button"
                 (click)="modalService.close()"
