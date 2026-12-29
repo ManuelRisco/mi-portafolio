@@ -95,73 +95,78 @@ import { ThemeSelectorComponent } from '../../shared/components/theme-selector/t
       </div>
     </header>
 
-    <!-- Sidebar móvil -->
-    @if (sidebarOpen()) {
-      <div class="fixed inset-0 z-50 flex justify-end lg:hidden">
-        <div
-          (click)="closeSidebar()"
-          class="fixed inset-0 bg-black/55 backdrop-blur-xs"
-          aria-hidden="true"
-        ></div>
+    <!-- Sidebar móvil con animación de deslizamiento -->
+    <div
+      [attr.aria-hidden]="!sidebarOpen()"
+      [attr.inert]="!sidebarOpen() ? '' : null"
+      class="fixed inset-0 z-50 flex justify-end transition-[visibility] duration-300 lg:hidden"
+      [class]="sidebarOpen() ? 'visible' : 'invisible pointer-events-none'"
+    >
+      <div
+        (click)="closeSidebar()"
+        class="fixed inset-0 bg-black/55 backdrop-blur-xs transition-opacity duration-300 ease-out motion-reduce:transition-none"
+        [class]="sidebarOpen() ? 'opacity-100' : 'opacity-0'"
+        aria-hidden="true"
+      ></div>
 
-        <aside
-          id="mobile-sidebar"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Menú lateral"
-          class="relative z-10 flex h-full w-72 max-w-[85vw] flex-col justify-between border-l border-line bg-surface-card p-5 shadow-2xl"
-        >
-          <div>
-            <div class="flex items-center justify-between border-b border-line pb-4">
-              <span class="text-base font-bold tracking-tight text-ink-primary">
-                {{ profile.shortName }}
-              </span>
-              <button
-                type="button"
-                (click)="closeSidebar()"
-                aria-label="Cerrar menú lateral"
-                class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface-secondary text-ink-secondary transition-colors hover:border-line-strong hover:text-ink-primary cursor-pointer"
-              >
-                <app-icon name="x" sizeClass="h-4 w-4" />
-              </button>
-            </div>
-
-            <nav aria-label="Navegación en sidebar" class="mt-5 flex flex-col gap-1.5">
-              @for (item of navItems; track item.id) {
-                <a
-                  [routerLink]="['/']"
-                  [fragment]="item.fragment"
-                  (click)="navigateFromSidebar($event, item.fragment)"
-                  class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-base font-medium transition-colors"
-                  [class]="
-                    navState.activeSection() === item.id
-                      ? 'bg-surface-elevated font-semibold text-ink-primary'
-                      : 'text-ink-secondary hover:bg-surface-elevated/60 hover:text-ink-primary'
-                  "
-                >
-                  <span>{{ item.label }}</span>
-                  @if (navState.activeSection() === item.id) {
-                    <span class="h-2 w-2 rounded-full bg-brand-violet"></span>
-                  }
-                </a>
-              }
-            </nav>
-          </div>
-
-          <div class="border-t border-line pt-4">
+      <aside
+        id="mobile-sidebar"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menú lateral"
+        class="relative z-10 flex h-full w-72 max-w-[85vw] flex-col justify-between border-l border-line bg-surface-card p-5 shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+        [class]="sidebarOpen() ? 'translate-x-0' : 'translate-x-full'"
+      >
+        <div>
+          <div class="flex items-center justify-between border-b border-line pb-4">
+            <span class="text-base font-bold tracking-tight text-ink-primary">
+              {{ profile.shortName }}
+            </span>
             <button
               type="button"
-              (click)="downloadCvFromSidebar()"
-              [disabled]="cvDownload.isChecking()"
-              class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-violet px-4 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60 cursor-pointer"
+              (click)="closeSidebar()"
+              aria-label="Cerrar menú lateral"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface-secondary text-ink-secondary transition-colors hover:border-line-strong hover:text-ink-primary cursor-pointer"
             >
-              <app-icon name="download" sizeClass="h-4 w-4" />
-              <span>Descargar CV</span>
+              <app-icon name="x" sizeClass="h-4 w-4" />
             </button>
           </div>
-        </aside>
-      </div>
-    }
+
+          <nav aria-label="Navegación en sidebar" class="mt-5 flex flex-col gap-1.5">
+            @for (item of navItems; track item.id) {
+              <a
+                [routerLink]="['/']"
+                [fragment]="item.fragment"
+                (click)="navigateFromSidebar($event, item.fragment)"
+                class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-base font-medium transition-colors"
+                [class]="
+                  navState.activeSection() === item.id
+                    ? 'bg-surface-elevated font-semibold text-ink-primary'
+                    : 'text-ink-secondary hover:bg-surface-elevated/60 hover:text-ink-primary'
+                "
+              >
+                <span>{{ item.label }}</span>
+                @if (navState.activeSection() === item.id) {
+                  <span class="h-2 w-2 rounded-full bg-brand-violet"></span>
+                }
+              </a>
+            }
+          </nav>
+        </div>
+
+        <div class="border-t border-line pt-4">
+          <button
+            type="button"
+            (click)="downloadCvFromSidebar()"
+            [disabled]="cvDownload.isChecking()"
+            class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-violet px-4 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60 cursor-pointer"
+          >
+            <app-icon name="download" sizeClass="h-4 w-4" />
+            <span>Descargar CV</span>
+          </button>
+        </div>
+      </aside>
+    </div>
   `,
 })
 export class NavbarComponent {

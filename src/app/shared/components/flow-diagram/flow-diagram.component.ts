@@ -50,7 +50,7 @@ import { IconComponent } from '../icon/icon.component';
               </div>
 
               <div class="mt-4 flex items-center justify-between border-t border-line pt-2.5">
-                <span class="font-mono text-[11px] text-brand-blue">
+                <span class="font-mono text-[11px] text-ink-secondary">
                   {{ item.actor }}
                 </span>
                 @if (!isLast) {

@@ -54,6 +54,10 @@ export const PERSONAL_PROFILE: PersonalProfile = {
   cvFileName: 'CV_Manuel_Risco.pdf',
 };
 
+/**
+ * Para usar una imagen real propia en lugar del SVG vectorial de UPN o Egg Technology,
+ * guarda el archivo en `public/images/education/` y define `logoSrc` y `logoAlt`.
+ */
 export const EDUCATION_ITEMS: readonly EducationItem[] = [
   {
     id: 'upn',
@@ -61,6 +65,9 @@ export const EDUCATION_ITEMS: readonly EducationItem[] = [
     program: 'Ingeniería de Sistemas Computacionales',
     period: 'Marzo 2022 – Julio 2027',
     status: '9no ciclo culminado',
+    iconKey: 'upn',
+    logoSrc: '/images/education/logo-upn.webp',
+    logoAlt: 'Logo de la Universidad Privada del Norte',
   },
   {
     id: 'egg-technology',
@@ -68,6 +75,9 @@ export const EDUCATION_ITEMS: readonly EducationItem[] = [
     program: 'Full Stack Developer',
     period: 'Enero 2024 – Diciembre 2024',
     status: 'Programa de 535 horas',
+    iconKey: 'egg',
+    logoSrc: '/images/education/logo-egg-technology.svg',
+    logoAlt: 'Logo de Egg Technology',
   },
 ];
 

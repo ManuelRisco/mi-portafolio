@@ -53,6 +53,9 @@ export interface EducationItem {
   program: string;
   period: string;
   status: string;
+  iconKey: 'upn' | 'egg';
+  logoSrc?: string;
+  logoAlt?: string;
 }
 
 export interface ContactChannel {

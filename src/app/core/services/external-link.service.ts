@@ -3,8 +3,7 @@ import { Injectable, PLATFORM_ID, inject } from '@angular/core';
 import { AlertModalService } from './alert-modal.service';
 
 /**
- * Centraliza la apertura de enlaces externos y copia al portapapeles
- * mostrando retroalimentación clara mediante modal de alerta.
+ * Centraliza la apertura de enlaces externos y copia directa al portapapeles.
  */
 @Injectable({
   providedIn: 'root',
@@ -29,7 +28,7 @@ export class ExternalLinkService {
     }
   }
 
-  async copyText(value: string, label: string): Promise<boolean> {
+  async copyText(value: string): Promise<boolean> {
     if (!isPlatformBrowser(this.platformId)) {
       return false;
     }
@@ -48,19 +47,8 @@ export class ExternalLinkService {
         this.document.execCommand('copy');
         textarea.remove();
       }
-
-      this.alertModal.open({
-        title: `${label} copiado`,
-        description: `Se copió "${value}" al portapapeles.`,
-        variant: 'success',
-      });
       return true;
     } catch {
-      this.alertModal.open({
-        title: `No se pudo copiar ${label.toLowerCase()}`,
-        description: 'Puedes seleccionarlo y copiarlo manualmente.',
-        variant: 'warning',
-      });
       return false;
     }
   }

@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { EDUCATION_ITEMS } from '../../core/data/portfolio.data';
-import { IconComponent } from '../../shared/components/icon/icon.component';
 import { SectionTitleComponent } from '../../shared/components/section-title/section-title.component';
+import { TechIconComponent } from '../../shared/components/tech-icon/tech-icon.component';
 
 @Component({
   selector: 'app-education',
-  imports: [SectionTitleComponent, IconComponent],
+  imports: [SectionTitleComponent, TechIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section
@@ -22,9 +22,17 @@ import { SectionTitleComponent } from '../../shared/components/section-title/sec
           @for (edu of educationItems; track edu.id) {
             <article class="surface-card flex items-start gap-4 rounded-2xl p-6">
               <span
-                class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-surface-secondary text-brand-violet"
+                class="flex h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-line bg-surface-secondary"
               >
-                <app-icon name="graduation-cap" sizeClass="h-5 w-5" />
+                @if (edu.logoSrc) {
+                  <img
+                    [src]="edu.logoSrc"
+                    [alt]="edu.logoAlt ?? edu.institution"
+                    class="h-full w-full object-cover"
+                  />
+                } @else {
+                  <app-tech-icon [iconKey]="edu.iconKey" sizeClass="h-full w-full" />
+                }
               </span>
 
               <div class="min-w-0 flex-1">
@@ -33,7 +41,7 @@ import { SectionTitleComponent } from '../../shared/components/section-title/sec
                     {{ edu.period }}
                   </span>
                   <span
-                    class="rounded-md border border-line bg-surface-secondary px-2.5 py-0.5 text-xs font-medium text-brand-blue"
+                    class="rounded-md border border-line bg-surface-elevated px-2.5 py-0.5 text-xs font-medium text-ink-primary"
                   >
                     {{ edu.status }}
                   </span>

@@ -33,8 +33,8 @@ import { SectionTitleComponent } from '../../shared/components/section-title/sec
                 <span class="font-mono text-xs uppercase tracking-wider text-ink-secondary">
                   {{ highlight.label }}
                 </span>
-                <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface-secondary text-brand-violet">
-                  <app-icon [name]="highlight.icon" sizeClass="h-4 w-4" />
+                <span class="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface-secondary text-brand-violet">
+                  <app-icon [name]="highlight.icon" sizeClass="h-6 w-6" />
                 </span>
               </div>
 

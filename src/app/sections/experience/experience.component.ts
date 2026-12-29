@@ -58,7 +58,7 @@ import { SectionTitleComponent } from '../../shared/components/section-title/sec
                     <h3 class="text-lg font-bold text-ink-primary sm:text-xl">
                       {{ item.company }}
                     </h3>
-                    <p class="mt-0.5 text-sm font-semibold text-brand-blue sm:text-base">
+                    <p class="mt-0.5 text-sm font-semibold text-ink-primary/85 sm:text-base">
                       {{ item.role }}
                     </p>
                   </div>
@@ -77,7 +77,7 @@ import { SectionTitleComponent } from '../../shared/components/section-title/sec
                   @for (responsibility of item.responsibilities; track responsibility) {
                     <li class="flex items-start gap-2.5 text-sm leading-relaxed text-ink-secondary sm:text-base">
                       <span
-                        class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-blue"
+                        class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-line-strong"
                         aria-hidden="true"
                       ></span>
                       <span>{{ responsibility }}</span>

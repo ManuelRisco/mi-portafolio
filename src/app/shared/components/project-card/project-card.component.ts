@@ -43,7 +43,7 @@ import { TechnologyBadgeComponent } from '../technology-badge/technology-badge.c
                 @if (!isLast) {
                   <app-icon
                     name="arrow-right"
-                    sizeClass="h-3.5 w-3.5 shrink-0 text-brand-blue/80"
+                    sizeClass="h-3.5 w-3.5 shrink-0 text-ink-secondary/70"
                   />
                 }
               }
@@ -84,10 +84,10 @@ import { TechnologyBadgeComponent } from '../technology-badge/technology-badge.c
           </div>
         </div>
 
-        <div class="mt-6 border-t border-line pt-4">
+        <div class="mt-6 border-t border-line pt-5">
           <a
             [routerLink]="['/proyectos', project().slug]"
-            class="inline-flex items-center gap-2 text-sm font-semibold text-ink-primary transition-colors hover:text-brand-violet"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-line bg-surface-secondary px-5 py-3 text-sm font-semibold text-ink-primary transition-colors hover:border-brand-violet hover:bg-brand-violet hover:text-white sm:w-auto"
           >
             <span>Ver proyecto</span>
             <app-icon

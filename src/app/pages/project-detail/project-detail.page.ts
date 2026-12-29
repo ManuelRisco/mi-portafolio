@@ -19,6 +19,7 @@ import { ArchitectureDiagramComponent } from '../../shared/components/architectu
 import { FlowDiagramComponent } from '../../shared/components/flow-diagram/flow-diagram.component';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { ImageGalleryComponent } from '../../shared/components/image-gallery/image-gallery.component';
+import { TechIconComponent } from '../../shared/components/tech-icon/tech-icon.component';
 import { TechnologyBadgeComponent } from '../../shared/components/technology-badge/technology-badge.component';
 import { VideoShowcaseComponent } from '../../shared/components/video-showcase/video-showcase.component';
 
@@ -40,6 +41,7 @@ const TOC_SECTIONS: readonly TocSection[] = [
   imports: [
     RouterLink,
     IconComponent,
+    TechIconComponent,
     TechnologyBadgeComponent,
     VideoShowcaseComponent,
     ImageGalleryComponent,
@@ -57,7 +59,7 @@ const TOC_SECTIONS: readonly TocSection[] = [
               <a
                 [routerLink]="['/']"
                 fragment="proyectos"
-                class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-card px-3.5 py-2 text-sm font-semibold text-ink-primary transition-colors hover:border-brand-violet hover:text-brand-violet"
+                class="inline-flex items-center gap-2 rounded-xl border border-line bg-surface-card px-5 py-3 text-sm font-semibold text-ink-primary transition-colors hover:border-brand-violet hover:bg-brand-violet hover:text-white"
               >
                 <app-icon name="arrow-left" sizeClass="h-4 w-4" />
                 <span>Volver al portafolio</span>
@@ -95,12 +97,15 @@ const TOC_SECTIONS: readonly TocSection[] = [
                       [target]="link.isPlaceholder ? null : '_blank'"
                       [rel]="link.isPlaceholder ? null : 'noopener noreferrer'"
                       (click)="externalLinks.handleChannelClick($event, { label: link.label, url: link.url, isPlaceholder: link.isPlaceholder })"
-                      class="inline-flex items-center gap-2 rounded-xl border border-line bg-surface-card px-4 py-2.5 text-sm font-semibold text-ink-primary transition-colors hover:border-brand-violet hover:text-brand-violet"
+                      class="inline-flex items-center gap-2.5 rounded-xl border border-line bg-surface-card px-5 py-3 text-sm font-semibold text-ink-primary transition-colors hover:border-brand-violet hover:text-brand-violet"
                     >
-                      <app-icon
-                        [name]="link.kind === 'github' ? 'github' : 'external-link'"
-                        sizeClass="h-4 w-4"
-                      />
+                      @if (link.kind === 'github') {
+                        <span class="inline-flex h-5 w-5 shrink-0 overflow-hidden rounded-md">
+                          <app-tech-icon iconKey="github" sizeClass="h-full w-full" />
+                        </span>
+                      } @else {
+                        <app-icon name="external-link" sizeClass="h-4 w-4" />
+                      }
                       <span>{{ link.label }}</span>
                     </a>
                   }
@@ -215,7 +220,7 @@ const TOC_SECTIONS: readonly TocSection[] = [
                     <span
                       class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-surface-secondary text-brand-violet"
                     >
-                      <app-icon [name]="feature.icon" sizeClass="h-4 w-4" />
+                      <app-icon [name]="feature.icon" sizeClass="h-6 w-6" />
                     </span>
                     <div>
                       <h3 class="text-base font-semibold text-ink-primary">

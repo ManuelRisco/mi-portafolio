@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { App } from './app';
-import { PERSONAL_PROFILE } from './core/data/portfolio.data';
+import { EDUCATION_ITEMS, PERSONAL_PROFILE } from './core/data/portfolio.data';
 import {
   PROJECTS,
   PROJECT_SLUGS,
@@ -9,6 +9,7 @@ import {
   getProjectBySlug,
 } from './core/data/projects.data';
 import { AlertModalService } from './core/services/alert-modal.service';
+import { ExternalLinkService } from './core/services/external-link.service';
 import { NavigationStateService } from './core/services/navigation-state.service';
 
 describe('App', () => {
@@ -36,13 +37,14 @@ describe('App', () => {
 });
 
 describe('Portfolio data and services', () => {
-  it('should expose the three expected projects, profile image, and exact CV path', () => {
+  it('should expose the three expected projects, education icons, profile image, and exact CV path', () => {
     expect(PROJECTS).toHaveLength(3);
     expect(PROJECT_SLUGS).toEqual([
       'eco-pizza',
       'notificaciones-stock',
       'sistema-documental',
     ]);
+    expect(EDUCATION_ITEMS.map((item) => item.iconKey)).toEqual(['upn', 'egg']);
     expect(PERSONAL_PROFILE.cvPath).toBe('/documents/CV_Manuel_Risco.pdf');
     expect(PERSONAL_PROFILE.profileImage).toBe('/images/profile/fabrizzio_risco.webp');
     expect(PERSONAL_PROFILE.shortName).toBe('Fabrizzio Risco');
@@ -61,19 +63,23 @@ describe('Portfolio data and services', () => {
     expect(getProjectBySlug('inexistente')).toBeUndefined();
   });
 
-  it('should open and close AlertModalService state cleanly', () => {
+  it('should copy text without opening AlertModalService', async () => {
     const modal = TestBed.inject(AlertModalService);
-    expect(modal.state()).toBeNull();
+    const externalLinks = TestBed.inject(ExternalLinkService);
+    let copiedValue = '';
 
-    modal.open({
-      title: 'Descarga iniciada',
-      description: 'CV_Manuel_Risco.pdf',
-      variant: 'success',
+    Object.defineProperty(window.navigator, 'clipboard', {
+      configurable: true,
+      value: {
+        writeText: async (text: string) => {
+          copiedValue = text;
+        },
+      },
     });
-    expect(modal.state()?.title).toBe('Descarga iniciada');
-    expect(modal.state()?.confirmLabel).toBe('Entendido');
 
-    modal.close();
+    const result = await externalLinks.copyText('manuelfabrizzio.risco@gmail.com');
+    expect(result).toBe(true);
+    expect(copiedValue).toBe('manuelfabrizzio.risco@gmail.com');
     expect(modal.state()).toBeNull();
   });
 

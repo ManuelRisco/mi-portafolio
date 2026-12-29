@@ -12,7 +12,7 @@ import { TechIconComponent } from '../tech-icon/tech-icon.component';
     >
       <app-tech-icon
         [iconKey]="iconKey()"
-        [sizeClass]="size() === 'sm' ? 'h-3.5 w-3.5 shrink-0' : 'h-4 w-4 shrink-0'"
+        [sizeClass]="size() === 'sm' ? 'h-4 w-4 shrink-0' : 'h-5 w-5 shrink-0'"
       />
       <span>{{ name() }}</span>
     </span>

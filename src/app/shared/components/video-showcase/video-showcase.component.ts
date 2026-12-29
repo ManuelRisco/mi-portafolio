@@ -36,7 +36,7 @@ import { IconComponent } from '../icon/icon.component';
 
                 @if (video.durationLabel) {
                   <span
-                    class="rounded-full border border-line bg-surface-card px-3 py-1 font-mono text-xs text-brand-blue"
+                    class="rounded-full border border-line bg-surface-card px-3 py-1 font-mono text-xs text-ink-secondary"
                   >
                     {{ video.durationLabel }}
                   </span>

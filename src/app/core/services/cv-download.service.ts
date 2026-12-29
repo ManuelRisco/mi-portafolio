@@ -4,7 +4,7 @@ import { PERSONAL_PROFILE } from '../data/portfolio.data';
 import { AlertModalService } from './alert-modal.service';
 
 /**
- * Gestiona la descarga del currículum vitae en PDF y notifica mediante modal de alerta.
+ * Gestiona la descarga directa del currículum vitae en PDF.
  */
 @Injectable({
   providedIn: 'root',
@@ -43,15 +43,6 @@ export class CvDownloadService {
       this.document.body.appendChild(link);
       link.click();
       link.remove();
-
-      this.alertModal.open({
-        title: 'Descarga de CV iniciada',
-        description: `Se está descargando el archivo ${PERSONAL_PROFILE.cvFileName}. También puedes abrirlo directamente en una nueva pestaña.`,
-        variant: 'success',
-        confirmLabel: 'Cerrar',
-        actionLabel: 'Abrir PDF',
-        actionHref: PERSONAL_PROFILE.cvPath,
-      });
     } catch {
       this.alertModal.open({
         title: 'Error al acceder al CV',

@@ -77,7 +77,7 @@ import { IconComponent } from '../icon/icon.component';
                   target="_blank"
                   rel="noopener noreferrer"
                   (click)="modalService.close()"
-                  class="inline-flex items-center gap-2 rounded-xl border border-line bg-surface-secondary px-4 py-2.5 text-sm font-semibold text-ink-primary transition-colors hover:border-brand-blue hover:text-brand-blue"
+                  class="inline-flex items-center gap-2 rounded-xl border border-line bg-surface-secondary px-4 py-2.5 text-sm font-semibold text-ink-primary transition-colors hover:border-brand-violet hover:text-brand-violet"
                 >
                   <app-icon name="external-link" sizeClass="h-4 w-4" />
                   <span>{{ modal.actionLabel }}</span>
