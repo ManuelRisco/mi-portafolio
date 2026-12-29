@@ -16,73 +16,7 @@ import { TechIconComponent } from '../../shared/components/tech-icon/tech-icon.c
   selector: 'app-contact',
   imports: [SectionTitleComponent, IconComponent, TechIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <section id="contacto" class="bg-surface-primary py-16 sm:py-24">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <app-section-title
-          eyebrow="06 / Contacto"
-          title="Conversemos"
-          [subtitle]="contactConfig.headline"
-        />
-
-        <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          @for (channel of contactConfig.channels; track channel.id) {
-            <article class="surface-card flex flex-col justify-between rounded-2xl p-6">
-              <div>
-                <div
-                  class="h-12 w-12 overflow-hidden rounded-xl border border-line"
-                >
-                  <app-tech-icon
-                    [iconKey]="channel.iconKey"
-                    sizeClass="h-full w-full"
-                  />
-                </div>
-
-                <h3 class="mt-5 text-lg font-semibold text-ink-primary">
-                  {{ channel.label }}
-                </h3>
-                <p
-                  class="mt-1 truncate font-mono text-sm text-ink-secondary"
-                  [title]="channel.displayValue"
-                >
-                  {{ channel.displayValue }}
-                </p>
-              </div>
-
-              <div class="mt-6">
-                @if (channel.id === 'email') {
-                  <button
-                    type="button"
-                    (click)="copyEmail(channel)"
-                    [disabled]="copied()"
-                    class="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors cursor-pointer disabled:cursor-default"
-                    [class]="
-                      copied()
-                        ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-                        : 'border-line bg-surface-secondary text-ink-primary hover:border-brand-violet hover:bg-brand-violet hover:text-white'
-                    "
-                  >
-                    <app-icon [name]="copied() ? 'check' : 'copy'" sizeClass="h-4 w-4 shrink-0" />
-                    <span>{{ copied() ? 'Copiado' : 'Copiar correo' }}</span>
-                  </button>
-                } @else {
-                  <a
-                    [href]="channel.href"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-line bg-surface-secondary px-4 py-2.5 text-sm font-semibold text-ink-primary transition-colors hover:border-brand-violet hover:bg-brand-violet hover:text-white"
-                  >
-                    <span>Abrir {{ channel.label }}</span>
-                    <app-icon name="external-link" sizeClass="h-4 w-4 shrink-0" />
-                  </a>
-                }
-              </div>
-            </article>
-          }
-        </div>
-      </div>
-    </section>
-  `,
+  templateUrl: './contact.component.html',
 })
 export class ContactComponent {
   readonly contactConfig = CONTACT_CONFIG;

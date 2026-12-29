@@ -13,19 +13,7 @@ import { IconComponent } from '../icon/icon.component';
   selector: 'app-back-to-top',
   imports: [IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    @if (isVisible()) {
-      <button
-        type="button"
-        (click)="scrollToTop()"
-        aria-label="Volver arriba"
-        title="Volver arriba"
-        class="fixed right-5 bottom-5 z-40 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface-card text-ink-primary shadow-md transition-all hover:border-brand-violet hover:text-brand-violet cursor-pointer"
-      >
-        <app-icon name="arrow-up" sizeClass="h-4 w-4" />
-      </button>
-    }
-  `,
+  templateUrl: './back-to-top.component.html',
 })
 export class BackToTopComponent {
   private readonly document = inject(DOCUMENT);

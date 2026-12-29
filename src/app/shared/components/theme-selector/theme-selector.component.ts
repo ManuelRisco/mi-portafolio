@@ -27,61 +27,7 @@ const THEME_OPTIONS: readonly ThemeOption[] = [
   selector: 'app-theme-selector',
   imports: [IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <div class="relative">
-      <button
-        #triggerBtn
-        type="button"
-        (click)="toggleMenu()"
-        [attr.aria-expanded]="isOpen()"
-        aria-haspopup="menu"
-        aria-label="Cambiar apariencia"
-        class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-surface-secondary px-2.5 text-sm font-medium text-ink-primary transition-colors hover:border-line-strong cursor-pointer"
-      >
-        <app-icon [name]="activeIcon()" sizeClass="h-4 w-4" />
-        <span class="hidden sm:inline">{{ activeOption().label }}</span>
-        <app-icon name="chevron-down" sizeClass="h-3.5 w-3.5 opacity-70" />
-      </button>
-
-      @if (isOpen()) {
-        <div
-          role="menu"
-          aria-label="Opciones de apariencia"
-          class="absolute right-0 mt-2 w-40 origin-top-right rounded-xl border border-line bg-surface-card p-1.5 shadow-lg z-50"
-        >
-          @for (option of options; track option.value) {
-            <button
-              type="button"
-              role="menuitemradio"
-              [attr.aria-checked]="themeService.preference() === option.value"
-              (click)="selectTheme(option.value)"
-              class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors cursor-pointer"
-              [class]="
-                themeService.preference() === option.value
-                  ? 'bg-surface-elevated text-ink-primary font-semibold'
-                  : 'text-ink-secondary hover:bg-surface-elevated/70 hover:text-ink-primary'
-              "
-            >
-              <span class="flex items-center gap-2.5">
-                <app-icon
-                  [name]="option.icon"
-                  [sizeClass]="
-                    themeService.preference() === option.value
-                      ? 'h-4 w-4 text-brand-violet'
-                      : 'h-4 w-4'
-                  "
-                />
-                <span>{{ option.label }}</span>
-              </span>
-              @if (themeService.preference() === option.value) {
-                <app-icon name="check" sizeClass="h-3.5 w-3.5 text-brand-violet shrink-0" />
-              }
-            </button>
-          }
-        </div>
-      }
-    </div>
-  `,
+  templateUrl: './theme-selector.component.html',
 })
 export class ThemeSelectorComponent {
   readonly themeService = inject(ThemeService);

@@ -30,29 +30,7 @@ import { SkillsComponent } from '../../sections/skills/skills.component';
     ContactComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <div [class.section-highlighted]="navState.highlightedSection() === 'inicio'">
-      <app-hero />
-    </div>
-    <div [class.section-highlighted]="navState.highlightedSection() === 'sobre-mi'">
-      <app-about />
-    </div>
-    <div [class.section-highlighted]="navState.highlightedSection() === 'tecnologias'">
-      <app-skills />
-    </div>
-    <div [class.section-highlighted]="navState.highlightedSection() === 'proyectos'">
-      <app-projects />
-    </div>
-    <div [class.section-highlighted]="navState.highlightedSection() === 'experiencia'">
-      <app-experience />
-    </div>
-    <div [class.section-highlighted]="navState.highlightedSection() === 'educacion'">
-      <app-education />
-    </div>
-    <div [class.section-highlighted]="navState.highlightedSection() === 'contacto'">
-      <app-contact />
-    </div>
-  `,
+  templateUrl: './home.page.html',
 })
 export class HomePage {
   private readonly seo = inject(SeoService);
