@@ -75,6 +75,11 @@ export const EDUCATION_ITEMS: readonly EducationItem[] = [
   },
 ];
 
+export const WHATSAPP_CONFIG = {
+    telefono: '51997816290',
+    mensaje: 'Hola, vengo de la web y quiero consultar por un servicio.',
+}
+
 export const CONTACT_CONFIG = {
   headline: '¿Tienes un proyecto en mente o quieres conversar? Hablemos.',
   channels: [
@@ -103,8 +108,10 @@ export const CONTACT_CONFIG = {
       id: 'whatsapp',
       label: 'WhatsApp',
       displayValue: '+51 997 816 290',
-      href: 'https://wa.me/51997816290',
+      href: `https://wa.me/${WHATSAPP_CONFIG.telefono}?text=${encodeURIComponent(WHATSAPP_CONFIG.mensaje)}`,
       iconKey: 'whatsapp',
     },
   ] satisfies ContactChannel[],
 };
+
+WHATSAPP_CONFIG.telefono
